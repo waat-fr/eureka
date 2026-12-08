@@ -15,7 +15,7 @@ export type Phase = "reported" | "qualification" | "checkpoint" | "test" | "in_p
 export const PHASES: readonly { id: Phase; label: string; dot: string }[] = [
   { id: "reported", label: "Remonté", dot: "bg-slate-400" },
   { id: "qualification", label: "Qualification", dot: "bg-[#6265EE]" },
-  { id: "checkpoint", label: "Mise en place", dot: "bg-[#2533EC]" },
+  { id: "checkpoint", label: "En développement", dot: "bg-[#2533EC]" },
   { id: "test", label: "Test", dot: "bg-amber-500" },
   { id: "in_place", label: "En place", dot: "bg-[#2BE9A3]" },
 ];
