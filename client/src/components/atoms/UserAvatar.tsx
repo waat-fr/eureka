@@ -1,0 +1,22 @@
+interface UserAvatarProps {
+  initials: string;
+  /** Full name: initials alone cannot be guessed. */
+  name: string;
+  /** A deactivated teammate fades, without disappearing. */
+  dimmed?: boolean;
+}
+
+/** Initial avatar identifying a teammate. */
+export function UserAvatar({ initials, name, dimmed = false }: UserAvatarProps) {
+  return (
+    <span
+      title={name}
+      className={[
+        "flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-700",
+        dimmed ? "opacity-50" : "",
+      ].join(" ")}
+    >
+      {initials}
+    </span>
+  );
+}
