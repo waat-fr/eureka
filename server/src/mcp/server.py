@@ -46,7 +46,7 @@ TOOLS = (
 )
 
 INSTRUCTIONS = """\
-L'outil des usages IA suit les cas d'usage du programme des champions de Waat :
+Eureka suit les cas d'usage IA du programme des champions de Waat :
 ce que les champions remontent, ce que le super champion qualifie, teste et
 garde, et les heures que chaque cas rend.
 
@@ -62,8 +62,8 @@ class ToolServer:
 
     def __init__(self) -> None:
         self._server = MCPServer(
-            name="usages-ia",
-            title="L'outil des usages IA",
+            name="eureka",
+            title="Eureka",
             version="0.1.0",
             instructions=INSTRUCTIONS,
         )

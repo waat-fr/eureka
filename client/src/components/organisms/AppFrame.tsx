@@ -22,8 +22,8 @@ export function AppFrame({ children }: Readonly<{ children: React.ReactNode }>) 
         <div className="max-w-md text-center">
           <h1 className="text-lg font-semibold">Accès en attente</h1>
           <p className="mt-2 text-sm text-slate-600">
-            L&apos;outil des usages est réservé aux champions IA et au super champion.
-            Votre compte sera ouvert dès qu&apos;un responsable vous aura donné un rôle.
+            Eureka est réservé aux champions IA et au super champion. Votre compte sera
+            ouvert dès qu&apos;un responsable vous aura donné un rôle.
           </p>
         </div>
       </main>

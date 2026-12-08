@@ -68,7 +68,7 @@ only target, and for none of several.
 ```json
 {
   "mcpServers": {
-    "usages-ia": {
+    "eureka": {
       "type": "http",
       "url": "http://localhost:8010/mcp/",
       "headers": { "Authorization": "Bearer usg_…" }

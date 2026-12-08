@@ -43,9 +43,7 @@ export function AppSidebar() {
         <span className="flex min-w-0 items-center gap-2">
           <Logo className="size-6 shrink-0" />
           <span className={collapsed ? "sr-only" : "min-w-0"}>
-            <span className="block text-sm font-semibold tracking-tight">
-              Usages IA
-            </span>
+            <span className="block text-sm font-semibold tracking-tight">Eureka</span>
             <span className="block text-xs text-slate-500">WAAT</span>
           </span>
         </span>

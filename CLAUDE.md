@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# CLAUDE.md — Usages IA
+# CLAUDE.md — Eureka
 
 Development guide for Claude Code on this project. These rules apply to every
 contribution, without exception.
@@ -15,7 +15,7 @@ on a point not covered here, look at what Ganesh does rather than inventing:
 
 ## The product
 
-« L'outil des usages » follows the AI use cases of WAAT's champions programme:
+**Eureka** follows the AI use cases of WAAT's champions programme:
 the champions bring up a need or a use case already in place, the super
 champion qualifies it, runs a bounded test, decides to keep, recommend, adjust
 or abandon it, and measures the hours it gives back. The rules come from the
@@ -200,11 +200,15 @@ through `WEB_PORT`, `API_PORT` and `POSTGRES_PORT` in the root `.env`.
 | FastAPI API    | `8010` | http://localhost:8010 |
 | PostgreSQL     | `5442` | —                     |
 
-**What names the product stays in what the user reads.** The final name is not
-chosen yet: « Usages IA » is a working title, written in the page title, the
-API's `app_name` and the READMEs. Everything that persists — the database, its
-user, the session cookie, the `localStorage` keys, the `usg_` key prefix —
-names the *domain*, usages, so the day the product is renamed none of it moves.
+**The product is Eureka; the domain is still usages.** Only what names the
+_application_ carries the product's name — what the user reads (page title,
+sidebar, sign-in screen), the API's `app_name`, the MCP server's name, the
+READMEs and the repository. Everything that persists — the database, its user,
+the session cookie, the `localStorage` keys, the `usg_` key prefix — names the
+_domain_, usages, and stays: it was named so before the product had a name, and
+a rename would cost a fresh database, a new sign-in and new keys for nothing.
+Do not rename a domain identifier to chase the product — `UsageCase` says what
+it is, `EurekaCase` would not.
 
 Same conventions as WAATcher: `API_PREFIX=/api/v1`, `AZURE_AD_*` variables,
 callback `/api/auth/callback/azure-ad`.

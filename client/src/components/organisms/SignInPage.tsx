@@ -20,7 +20,7 @@ const REASONS: Record<string, string> = {
   token: "La réponse de Microsoft est illisible. Reprenez la connexion.",
   nonce: "Cette connexion ne correspond pas à celle demandée ici. Reprenez-la.",
   "no-email": "Votre compte Microsoft n'expose pas d'adresse e-mail.",
-  domain: "Seules les adresses @waat.fr ont accès à l'outil des usages.",
+  domain: "Seules les adresses @waat.fr ont accès à Eureka.",
   credentials: "Identifiant ou mot de passe incorrect.",
   disabled: "Cette façon de se connecter n'est pas active ici.",
 };
@@ -37,7 +37,7 @@ function SignIn({ entra }: { entra: boolean }) {
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Usages IA</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">Eureka</h1>
         <p className="mt-1 text-sm text-slate-500">
           Les cas d&apos;usage IA remontés par les champions, chez WAAT.
         </p>

@@ -13,14 +13,19 @@
     }
   </style>
   <rect x="10.15" y="10.15" width="7.13" height="7.13" rx="1.14" />
+  <rect x="19.29" y="10.15" width="7.13" height="7.13" rx="1.14" />
+  <rect x="28.43" y="10.15" width="7.13" height="7.13" rx="1.14" />
+  <rect x="37.58" y="10.15" width="7.13" height="7.13" rx="1.14" />
   <rect x="46.72" y="10.15" width="7.13" height="7.13" rx="1.14" />
   <rect x="10.15" y="19.29" width="7.13" height="7.13" rx="1.14" />
-  <rect x="46.72" y="19.29" width="7.13" height="7.13" rx="1.14" />
   <rect x="10.15" y="28.43" width="7.13" height="7.13" rx="1.14" />
-  <rect x="46.72" y="28.43" width="7.13" height="7.13" rx="1.14" />
+  <rect x="19.29" y="28.43" width="7.13" height="7.13" rx="1.14" />
+  <rect x="28.43" y="28.43" width="7.13" height="7.13" rx="1.14" />
+  <rect x="37.58" y="28.43" width="7.13" height="7.13" rx="1.14" />
   <rect x="10.15" y="37.58" width="7.13" height="7.13" rx="1.14" />
-  <rect x="46.72" y="37.58" width="7.13" height="7.13" rx="1.14" />
+  <rect x="10.15" y="46.72" width="7.13" height="7.13" rx="1.14" />
   <rect x="19.29" y="46.72" width="7.13" height="7.13" rx="1.14" />
   <rect x="28.43" y="46.72" width="7.13" height="7.13" rx="1.14" />
   <rect x="37.58" y="46.72" width="7.13" height="7.13" rx="1.14" />
+  <rect x="46.72" y="46.72" width="7.13" height="7.13" rx="1.14" />
 </svg>

@@ -156,7 +156,7 @@ def answers(
             # reads the envelope: which scope a call needs depends on the tool.
             if not machine.caller.may(scope):
                 raise ToolError(
-                    "Le compte qui répond de cette clé lit l'outil des usages "
+                    "Le compte qui répond de cette clé lit Eureka "
                     "sans y écrire. Demandez à un manager de lui ouvrir des droits."
                 )
             try:

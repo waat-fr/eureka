@@ -1,7 +1,8 @@
-# Usages IA
+# Eureka
 
-> Working title — the final name is not chosen yet. What persists (database,
-> cookie, key prefix) names the domain, `usages`, so a rename moves none of it.
+> The product is Eureka; the domain is « usages ». What persists — database,
+> cookie, API key prefix (`usg_`) — names the domain and does not move with the
+> product's name.
 
 The register of the AI use cases of WAAT's champions programme. A champion
 brings up a need or a use case already in place; the super champion qualifies

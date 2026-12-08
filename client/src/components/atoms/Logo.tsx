@@ -11,19 +11,19 @@ const CELL = STEP * 0.78;
 
 /**
  * The cells the letter lights up, as `[column, row]`, grouped by row: the
- * literal draws on the page the U it draws on the screen.
+ * literal draws on the page the E it draws on the screen.
  */
 // prettier-ignore
 const CELLS: ReadonlyArray<readonly [number, number]> = [
-  [1, 1], [5, 1],
-  [1, 2], [5, 2],
-  [1, 3], [5, 3],
-  [1, 4], [5, 4],
-  [2, 5], [3, 5], [4, 5],
+  [1, 1], [2, 1], [3, 1], [4, 1], [5, 1],
+  [1, 2],
+  [1, 3], [2, 3], [3, 3], [4, 3],
+  [1, 4],
+  [1, 5], [2, 5], [3, 5], [4, 5], [5, 5],
 ];
 
 /**
- * The application's mark: a capital U, for usages, drawn in the cells of a
+ * The application's mark: the capital E of Eureka, drawn in the cells of a
  * grid — the same construction as Ganesh's G, so the two tools read as
  * siblings, and a different letter, so neither is taken for the other.
  *
