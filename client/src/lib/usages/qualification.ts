@@ -60,9 +60,19 @@ const USES_A_MONTH = [63, 21, 4.33, 1, 0.5];
 const MINUTES = [3, 10, 30, 75];
 const PEOPLE = [1, 6, 15, 1];
 
-/** An order of magnitude read off the ranges of the entry sheet, before any interview. */
-export function hoursFromEntry(entry: EntrySheet): number {
-  return (
-    (USES_A_MONTH[entry.frequency] * MINUTES[entry.duration] * PEOPLE[entry.who]) / 60
-  );
+/** The answer a sheet gave on one scale, or null when it gave none. */
+export const answerOf = (scale: string[], index: number | null | undefined) =>
+  index === null || index === undefined ? null : (scale[index] ?? null);
+
+/**
+ * An order of magnitude read off the ranges of the entry sheet, before any
+ * interview. Null while one range is unanswered: nothing is guessed in its place.
+ */
+export function hoursFromEntry({
+  frequency,
+  duration,
+  who,
+}: EntrySheet): number | null {
+  if (frequency === null || duration === null || who === null) return null;
+  return (USES_A_MONTH[frequency] * MINUTES[duration] * PEOPLE[who]) / 60;
 }

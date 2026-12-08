@@ -63,9 +63,10 @@ export interface Target {
 export interface EntrySheet {
   origin: string;
   description: string;
-  frequency: number;
-  duration: number;
-  who: number;
+  /** The three ranges: an index into their scale, null while unanswered. */
+  frequency: number | null;
+  duration: number | null;
+  who: number | null;
   tools: string[];
   sensitiveData: "yes" | "no" | "unknown";
   today?: string;

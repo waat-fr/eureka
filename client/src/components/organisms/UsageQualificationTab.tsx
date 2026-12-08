@@ -219,6 +219,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
   );
   const presumed = presumedComplete ? securityCategory(q.presumed, true) : null;
   const value = valueClass(q.hoursAtStake);
+  const fromEntry = hoursFromEntry(usage.entry);
   const reading = quadrant(q.hoursAtStake, q.effort, q.maturity);
 
   return (
@@ -307,7 +308,8 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
                 })
               }
             />
-            h/mois · fiche : {hours(hoursFromEntry(usage.entry))} h
+            h/mois
+            {fromEntry !== null && <> · fiche : {hours(fromEntry)} h</>}
             {value && <span className="text-slate-500">· {VALUE_CLASSES[value]}</span>}
           </span>
         </SheetRow>

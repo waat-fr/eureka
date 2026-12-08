@@ -50,9 +50,12 @@ class EntrySheet(BaseModel):
 
     origin: str = ""
     description: str = Field(min_length=1)
-    frequency: float = Field(ge=0)
-    duration: float = Field(ge=0)
-    who: int = Field(ge=0)
+    #: The three ranges are left unanswered (`None`) rather than guessed: a
+    #: sheet brought up second-hand does not know them, and a zero would read
+    #: as the first answer of each scale.
+    frequency: float | None = Field(default=None, ge=0)
+    duration: float | None = Field(default=None, ge=0)
+    who: int | None = Field(default=None, ge=0)
     tools: list[str] = Field(default_factory=list)
     sensitive_data: Literal["yes", "no", "unknown"]
     today: str | None = None

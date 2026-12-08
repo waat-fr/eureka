@@ -59,14 +59,14 @@ export function NewUsagePanel({ isSuper, today }: NewUsagePanelProps) {
   const set = (fields: Partial<EntrySheet>) => setEntry({ ...entry, ...fields });
   const complete =
     !!entry.description?.trim() &&
-    entry.frequency !== undefined &&
-    entry.duration !== undefined &&
-    entry.who !== undefined &&
+    entry.frequency != null &&
+    entry.duration != null &&
+    entry.who != null &&
     entry.sensitiveData !== undefined;
 
   const choices = (
     values: string[],
-    current: number | undefined,
+    current: number | null | undefined,
     pick: (index: number) => void,
     name: string,
   ) => (

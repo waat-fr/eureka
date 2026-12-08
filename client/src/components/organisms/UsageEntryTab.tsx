@@ -1,6 +1,7 @@
 "use client";
 
 import { SheetRow } from "@/components/atoms/SheetRow";
+import { StructuredDescription } from "@/components/atoms/StructuredDescription";
 import { SheetSectionTitle } from "@/components/atoms/SheetSectionTitle";
 import { longDate } from "@/lib/usages/dates";
 import { READING } from "@/lib/usages/field";
@@ -10,6 +11,7 @@ import {
   DURATIONS,
   FREQUENCIES,
   WHO,
+  answerOf,
   hoursFromEntry,
 } from "@/lib/usages/qualification";
 
@@ -25,6 +27,7 @@ const Value = ({ text }: { text: string | number | undefined | null }) =>
 /** The sheet the champion filled in, read back as it was given. */
 export function UsageEntryTab({ usage }: { usage: UsageCase }) {
   const { entry } = usage;
+  const estimate = hoursFromEntry(entry);
   return (
     <div className="flex flex-col gap-5">
       <div className="grid grid-cols-2 gap-3">
@@ -32,12 +35,23 @@ export function UsageEntryTab({ usage }: { usage: UsageCase }) {
           <p className="text-xs text-slate-500">
             Heures en jeu, estimées depuis la fiche
           </p>
-          <p className="text-xl font-semibold tabular-nums text-slate-900">
-            {hours(hoursFromEntry(entry))} h/mois
-          </p>
-          <p className="text-xs text-slate-500">
-            Ordre de grandeur pour la qualification
-          </p>
+          {estimate === null ? (
+            <>
+              <p className="text-xl font-semibold text-slate-400">Non estimées</p>
+              <p className="text-xs text-slate-500">
+                La fiche ne dit pas encore la fréquence, la durée et qui fait la tâche
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-xl font-semibold tabular-nums text-slate-900">
+                {hours(estimate)} h/mois
+              </p>
+              <p className="text-xs text-slate-500">
+                Ordre de grandeur pour la qualification
+              </p>
+            </>
+          )}
         </div>
         <div className="rounded-lg border border-slate-200 px-3 py-2.5 text-xs text-slate-600">
           <p>
@@ -56,17 +70,20 @@ export function UsageEntryTab({ usage }: { usage: UsageCase }) {
         <SheetRow title="À l'origine">
           <Value text={`${poleOf(usage.pole).label} · ${entry.origin}`} />
         </SheetRow>
-        <SheetRow title={usage.kind === "need" ? "Le problème" : "Ce que fait le cas"}>
-          <Value text={entry.description} />
-        </SheetRow>
+        <div className="py-1.5">
+          <p className="pb-1.5 text-sm text-slate-500">
+            {usage.kind === "need" ? "Description du besoin" : "Description du cas"}
+          </p>
+          <StructuredDescription text={entry.description} />
+        </div>
         <SheetRow title="Fréquence">
-          <Value text={FREQUENCIES[entry.frequency]} />
+          <Value text={answerOf(FREQUENCIES, entry.frequency)} />
         </SheetRow>
         <SheetRow title="Temps sans IA">
-          <Value text={DURATIONS[entry.duration]} />
+          <Value text={answerOf(DURATIONS, entry.duration)} />
         </SheetRow>
         <SheetRow title="Qui fait la tâche">
-          <Value text={WHO[entry.who]} />
+          <Value text={answerOf(WHO, entry.who)} />
         </SheetRow>
         <SheetRow title="Outils, documents">
           <Value text={entry.tools.join(", ")} />
@@ -93,13 +110,7 @@ export function UsageEntryTab({ usage }: { usage: UsageCase }) {
               <Value text={entry.users} />
             </SheetRow>
             <SheetRow title="Temps avec, relecture comprise">
-              <Value
-                text={
-                  entry.durationWith === undefined
-                    ? null
-                    : DURATIONS[entry.durationWith]
-                }
-              />
+              <Value text={answerOf(DURATIONS, entry.durationWith)} />
             </SheetRow>
             <SheetRow title="Servirait à d'autres">
               <Value text={entry.reusable} />

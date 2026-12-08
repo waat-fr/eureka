@@ -13,12 +13,9 @@ export interface EntrySheet {
   origin?: string;
   /** @minLength 1 */
   description: string;
-  /** @minimum 0 */
-  frequency: number;
-  /** @minimum 0 */
-  duration: number;
-  /** @minimum 0 */
-  who: number;
+  frequency?: number | null;
+  duration?: number | null;
+  who?: number | null;
   tools?: string[];
   sensitive_data: EntrySheetSensitiveData;
   today?: string | null;

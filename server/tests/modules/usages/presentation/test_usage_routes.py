@@ -160,6 +160,22 @@ async def test_a_champion_files_a_sheet_and_reads_it_whole(client: Client) -> No
     assert body["time_spent_hours"] == 0
 
 
+async def test_a_sheet_filed_without_its_ranges_keeps_them_unanswered(
+    client: Client,
+) -> None:
+    entry = {
+        "description": "On recopie les prix à la main.",
+        "sensitive_data": "unknown",
+    }
+    client.signed_in_as(CHAMPION)
+    response = await client.http.post(URL, json={**SHEET, "entry": entry})
+    assert response.status_code == 201, response.text
+    body = (await client.http.get(f"{URL}/{response.json()['code']}")).json()
+    assert body["entry"]["frequency"] is None
+    assert body["entry"]["duration"] is None
+    assert body["entry"]["who"] is None
+
+
 async def test_a_champion_does_not_see_another_ones_case(client: Client) -> None:
     code = await a_case(client)
     client.signed_in_as(OTHER)
