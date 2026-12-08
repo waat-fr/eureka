@@ -20,13 +20,13 @@ import { UsageBoardColumn } from "@/components/organisms/UsageBoardColumn";
 import { UsageModuleHeader } from "@/components/organisms/UsageModuleHeader";
 import { UsagePanel } from "@/components/organisms/UsagePanel";
 import { usageActions, useUsages } from "@/lib/use-usages";
-import { BOARD_STATUSES, EXIT_STATUSES } from "@/lib/usages/model";
-import { type MoveTarget } from "@/lib/usages/moves";
+import { EXIT } from "@/lib/usages/moves";
+import { PHASES, phaseOf, type Phase } from "@/lib/usages/pipeline";
 
 /**
- * « Tableau des usages »: the cases column by status, as the Kanban holds the
- * projects phase by phase. Dragging a card asks for the step its new status
- * is decided in; a click opens the case beside the board.
+ * « Tableau des usages »: the cases phase by phase of the pipeline, as the
+ * Kanban holds the projects. Dropping a card opens the step its new phase is
+ * reached by; a click opens the case beside the board.
  */
 export function UsageBoardPage() {
   const usages = useUsages();
@@ -52,7 +52,7 @@ export function UsageBoardPage() {
           title={usages.isSuper ? "Tableau des usages" : "Mes fiches"}
           subtitle={
             usages.isSuper
-              ? "Où en est chaque cas d'usage IA, statut par statut."
+              ? "Où en est chaque cas d'usage IA, étape par étape du pipeline."
               : "Vos fiches du pôle Tertiaire, et où elles en sont."
           }
           usages={usages}
@@ -80,18 +80,18 @@ export function UsageBoardPage() {
           onDragEnd={(event) => {
             setDragged(null);
             if (event.over)
-              usageActions.requestMove(
+              usageActions.dropOnPhase(
                 String(event.active.id),
-                event.over.id as MoveTarget,
+                event.over.id as Phase | typeof EXIT,
               );
           }}
         >
           <div className="flex min-h-0 flex-1 gap-4 overflow-x-auto pb-4">
-            {BOARD_STATUSES.map((status) => (
+            {PHASES.map((phase) => (
               <UsageBoardColumn
-                key={status}
-                id={status}
-                cards={usages.visible.filter((one) => one.status === status)}
+                key={phase.id}
+                id={phase.id}
+                cards={usages.visible.filter((one) => phaseOf(one) === phase.id)}
                 today={usages.today}
                 openId={usages.openId}
                 canDrag={usages.isSuper}
@@ -100,8 +100,8 @@ export function UsageBoardPage() {
               />
             ))}
             <UsageBoardColumn
-              id="exit"
-              cards={usages.visible.filter((one) => EXIT_STATUSES.includes(one.status))}
+              id={EXIT}
+              cards={usages.visible.filter((one) => phaseOf(one) === EXIT)}
               today={usages.today}
               openId={usages.openId}
               canDrag={usages.isSuper}

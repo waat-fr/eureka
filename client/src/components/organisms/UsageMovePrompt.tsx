@@ -126,29 +126,6 @@ export function UsageMovePrompt({
         </>
       );
       break;
-    case "project":
-      body = step.ready ? (
-        <>
-          <p className="text-sm text-slate-600">
-            Décision du comité IA. Le suivi passe dans le board Monday
-            d&apos;Engineering.
-          </p>
-          {why}
-          <div className="flex gap-2">
-            {confirm("project")}
-            {cancel}
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="text-sm text-slate-600">
-            Réservé aux cas N3 arbitrés par le comité. Fixez d&apos;abord le niveau N3
-            dans la qualification.
-          </p>
-          <div>{cancel}</div>
-        </>
-      );
-      break;
     case "recommend":
       body = (
         <>

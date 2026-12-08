@@ -4,7 +4,13 @@ import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { ChevronsLeftRight, X } from "lucide-react";
 
 import { UsageCard } from "@/components/molecules/UsageCard";
-import { STATUSES, type UsageCase, type UsageStatus } from "@/lib/usages/model";
+import {
+  EXIT_STATUSES,
+  STATUSES,
+  type UsageCase,
+  type UsageStatus,
+} from "@/lib/usages/model";
+import { PHASES, type Phase } from "@/lib/usages/pipeline";
 
 interface DraggableUsageCardProps {
   usage: UsageCase;
@@ -42,8 +48,8 @@ function DraggableUsageCard({
 }
 
 interface UsageBoardColumnProps {
-  /** A status, or « exit » for the folded column the cases leave through. */
-  id: UsageStatus | "exit";
+  /** A phase, or « exit » for the folded column the cases leave through. */
+  id: Phase | "exit";
   cards: UsageCase[];
   today: string;
   openId: string | null;
@@ -55,7 +61,11 @@ interface UsageBoardColumnProps {
   onToggle?: () => void;
 }
 
-const EXIT_STATUSES: UsageStatus[] = ["abandoned", "merged", "withdrawn"];
+/** The ways out, and a case once handed to Engineering when there is one. */
+const exitGroups = (cards: UsageCase[]): UsageStatus[] =>
+  cards.some((one) => one.status === "project")
+    ? [...EXIT_STATUSES, "project"]
+    : [...EXIT_STATUSES];
 
 export function UsageBoardColumn({
   id,
@@ -70,8 +80,9 @@ export function UsageBoardColumn({
 }: UsageBoardColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id });
   const isExit = id === "exit";
-  const label = isExit ? "Sorties" : STATUSES[id].label;
-  const dot = isExit ? "bg-slate-300" : STATUSES[id].dot;
+  const phase = PHASES.find((one) => one.id === id);
+  const label = phase?.label ?? "Sorties";
+  const dot = phase?.dot ?? "bg-slate-300";
   const frame = isOver
     ? "border-[#2533EC] bg-[#DCDEFB]"
     : "border-slate-300 bg-[#EEEFFD]";
@@ -128,7 +139,7 @@ export function UsageBoardColumn({
         className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2"
       >
         {isExit
-          ? EXIT_STATUSES.map((status) => {
+          ? exitGroups(cards).map((status) => {
               const group = cards.filter((one) => one.status === status);
               return [
                 <li

@@ -12,7 +12,6 @@ export type MoveStep =
   | { kind: "launch_test"; ready: boolean; missing: string | null }
   | { kind: "end_test" }
   | { kind: "recommend" }
-  | { kind: "project"; ready: boolean }
   | { kind: "exit" }
   | { kind: "reason" }
   | { kind: "refused"; why: string };
@@ -37,7 +36,7 @@ export function moveStep(one: UsageCase, to: MoveTarget): MoveStep {
     if (level === "N3")
       return {
         kind: "refused",
-        why: "Un N3 passe par le comité, puis en « Passé en projet ».",
+        why: "Un N3 passe par le comité IA, puis chez Engineering : il ne se teste pas ici.",
       };
     if (!level)
       return {
@@ -53,8 +52,6 @@ export function moveStep(one: UsageCase, to: MoveTarget): MoveStep {
       };
     return { kind: "launch_test", ready: true, missing: null };
   }
-
-  if (to === "project") return { kind: "project", ready: level === "N3" };
 
   if (to === "recommended" && one.status === "kept") return { kind: "recommend" };
 

@@ -26,17 +26,6 @@ describe("moveStep", () => {
     expect(moveStep(byId("CU-2027-005"), "recommended")).toEqual({ kind: "recommend" });
   });
 
-  it("only lets a N3 become a project", () => {
-    expect(moveStep(byId("CU-2027-013"), "project")).toEqual({
-      kind: "project",
-      ready: true,
-    });
-    expect(moveStep(byId("CU-2027-014"), "project")).toEqual({
-      kind: "project",
-      ready: false,
-    });
-  });
-
   it("asks which way out when a card is dropped on the exits", () => {
     expect(moveStep(byId("CU-2027-014"), EXIT)).toEqual({ kind: "exit" });
   });

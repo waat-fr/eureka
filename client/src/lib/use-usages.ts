@@ -39,6 +39,7 @@ import {
   type UsageStatus,
 } from "@/lib/usages/model";
 import { EXIT, type MoveTarget } from "@/lib/usages/moves";
+import { dropOn, type Phase } from "@/lib/usages/pipeline";
 
 /**
  * The use cases, read from the API, and what the screens are doing with them.
@@ -268,10 +269,17 @@ export const usageActions = {
         ? "test"
         : to === "testing"
           ? "checkpoint"
-          : to === "project"
-            ? "qualification"
-            : "history";
+          : "history";
     set({ openId: id, tab, move: { to }, creating: false });
+  },
+
+  /** A card dropped on a phase: open the step that phase is reached by. */
+  dropOnPhase(id: string, phase: Phase | typeof EXIT) {
+    const one = current(id);
+    if (!one) return;
+    const drop = dropOn(one, phase);
+    if (drop.kind === "open") usageActions.open(id, drop.tab);
+    if (drop.kind === "move") usageActions.requestMove(id, drop.to);
   },
 
   cancelMove() {

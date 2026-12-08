@@ -165,6 +165,18 @@ export function UsagePanel({
             </span>
           </div>
         )}
+        {usage.status === "kept" && isSuper && !move && (
+          <div className="mb-4 flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600">
+            Gardé pour sa cible.
+            <button
+              type="button"
+              onClick={() => usageActions.requestMove(usage.id, "recommended")}
+              className="shrink-0 cursor-pointer text-[#2533EC] hover:underline"
+            >
+              Recommander à d&apos;autres équipes
+            </button>
+          </div>
+        )}
         {usage.mergedInto && (
           <p className="mb-4 text-sm text-slate-600">
             Rattaché à{" "}

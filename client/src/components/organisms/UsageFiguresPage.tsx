@@ -25,7 +25,7 @@ import {
 } from "@/lib/usages/figures";
 import { shortMonth } from "@/lib/usages/dates";
 import { caseGain, expectedCaseGain, hours } from "@/lib/usages/gain";
-import { BOARD_STATUSES, EXIT_STATUSES, LEVELS } from "@/lib/usages/model";
+import { EXIT_STATUSES, LEVELS, STATUSES, type UsageStatus } from "@/lib/usages/model";
 import { quadrant } from "@/lib/usages/qualification";
 
 const money = (value: number) => `${Math.round(value).toLocaleString("fr-FR")} €`;
@@ -272,7 +272,7 @@ export function UsageFiguresPage() {
         </Block>
 
         <Block title="Cas par statut">
-          {[...BOARD_STATUSES, ...EXIT_STATUSES].map((status) => (
+          {(Object.keys(STATUSES) as UsageStatus[]).map((status) => (
             <div key={status} className="flex items-center justify-between text-sm">
               <UsageStatusMark status={status} />
               <span className="font-medium tabular-nums text-slate-900">

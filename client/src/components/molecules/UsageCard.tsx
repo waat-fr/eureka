@@ -10,6 +10,7 @@ import { nextDue, testProgress } from "@/lib/usages/schedule";
 import { caseCategory } from "@/lib/usages/category";
 import { caseGain, hours } from "@/lib/usages/gain";
 import type { UsageCase } from "@/lib/usages/model";
+import { cardMark } from "@/lib/usages/pipeline";
 
 interface UsageCardProps {
   usage: UsageCase;
@@ -34,6 +35,7 @@ export function UsageCard({
   const due = nextDue(usage);
   const progress = testProgress(usage, today);
   const gain = usage.targets.length > 0 ? caseGain(usage) : null;
+  const mark = cardMark(usage);
 
   return (
     <article
@@ -67,6 +69,12 @@ export function UsageCard({
       </h3>
 
       <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+        {mark && (
+          <span className="flex items-center gap-1.5 font-medium text-slate-700">
+            <span aria-hidden className={`size-2 shrink-0 rounded-full ${mark.dot}`} />
+            {mark.label}
+          </span>
+        )}
         <PoleMark pole={usage.pole} />
         <LevelMark level={usage.level} />
         <SecurityCategoryMark category={caseCategory(usage)} />

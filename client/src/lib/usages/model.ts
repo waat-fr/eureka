@@ -157,16 +157,6 @@ export interface UsageCase {
   mergedInto?: string;
 }
 
-/** The columns of the board, in the order a case travels them. */
-export const BOARD_STATUSES: readonly UsageStatus[] = [
-  "need",
-  "reported",
-  "testing",
-  "kept",
-  "recommended",
-  "project",
-];
-
 /** Where a case leaves the board: folded, never a column of its own. */
 export const EXIT_STATUSES: readonly UsageStatus[] = [
   "abandoned",
@@ -174,6 +164,7 @@ export const EXIT_STATUSES: readonly UsageStatus[] = [
   "withdrawn",
 ];
 
+/** Every status, in the order a case travels them. */
 export const STATUSES: Record<UsageStatus, { label: string; dot: string }> = {
   need: { label: "Besoin", dot: "bg-slate-400" },
   reported: { label: "Signalé", dot: "bg-[#6265EE]" },
