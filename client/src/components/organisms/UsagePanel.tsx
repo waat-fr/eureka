@@ -39,7 +39,7 @@ interface UsagePanelProps {
 const TABS: [UsageTab, string][] = [
   ["entry", "Fiche"],
   ["qualification", "Qualification"],
-  ["checkpoint", "Passage"],
+  ["checkpoint", "Sécurisation"],
   ["test", "Test"],
   ["targets", "Cibles et gain"],
   ["time", "Temps passé"],
