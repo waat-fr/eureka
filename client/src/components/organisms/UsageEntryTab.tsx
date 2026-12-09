@@ -1,12 +1,16 @@
 "use client";
 
+import { useState } from "react";
+
 import { SheetRow } from "@/components/atoms/SheetRow";
 import { StructuredDescription } from "@/components/atoms/StructuredDescription";
-import { SheetSectionTitle } from "@/components/atoms/SheetSectionTitle";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { usageActions } from "@/lib/use-usages";
 import { longDate } from "@/lib/usages/dates";
-import { READING } from "@/lib/usages/field";
+import { CHOICE, READING } from "@/lib/usages/field";
 import { hours } from "@/lib/usages/gain";
-import { poleOf, type UsageCase } from "@/lib/usages/model";
+import type { EntrySheet, UsageCase } from "@/lib/usages/model";
 import {
   DURATIONS,
   FREQUENCIES,
@@ -17,17 +21,54 @@ import {
 
 const SENSITIVE = { yes: "oui", no: "non", unknown: "je ne sais pas" };
 
-const Value = ({ text }: { text: string | number | undefined | null }) =>
-  text === undefined || text === null || text === "" ? (
-    <span className="text-slate-400">Non renseigné</span>
-  ) : (
-    <span className="text-slate-800">{text}</span>
-  );
+interface UsageEntryTabProps {
+  usage: UsageCase;
+  /** The super champion corrects the sheet; a champion reads it back. */
+  editable?: boolean;
+}
 
-/** The sheet the champion filled in, read back as it was given. */
-export function UsageEntryTab({ usage }: { usage: UsageCase }) {
+/** The sheet the champion filled in: one list of answers, corrected in place. */
+export function UsageEntryTab({ usage, editable = false }: UsageEntryTabProps) {
   const { entry } = usage;
   const estimate = hoursFromEntry(entry);
+  const [writing, setWriting] = useState(false);
+  const set = (fields: Partial<EntrySheet>) =>
+    usageActions.edit(usage.id, (one) => Object.assign(one.entry, fields));
+
+  const text = (key: keyof EntrySheet, placeholder = "") =>
+    editable ? (
+      <Input
+        value={(entry[key] as string | undefined) ?? ""}
+        placeholder={placeholder}
+        onChange={(event) => set({ [key]: event.target.value })}
+      />
+    ) : (
+      <Value text={entry[key] as string | undefined} />
+    );
+
+  const range = (
+    key: "frequency" | "duration" | "who" | "durationWith",
+    scale: string[],
+  ) =>
+    editable ? (
+      <select
+        className={CHOICE}
+        value={entry[key] ?? ""}
+        onChange={(event) =>
+          set({ [key]: event.target.value === "" ? null : Number(event.target.value) })
+        }
+      >
+        <option value="">Non renseigné</option>
+        {scale.map((answer, index) => (
+          <option key={answer} value={index}>
+            {answer}
+          </option>
+        ))}
+      </select>
+    ) : (
+      <Value text={answerOf(scale, entry[key])} />
+    );
+
   return (
     <div className="flex flex-col gap-5">
       <div className="grid grid-cols-2 gap-3">
@@ -66,58 +107,120 @@ export function UsageEntryTab({ usage }: { usage: UsageCase }) {
       </div>
 
       <section>
-        <SheetSectionTitle>Partie commune</SheetSectionTitle>
-        <SheetRow title="À l'origine">
-          <Value text={`${poleOf(usage.pole).label} · ${entry.origin}`} />
-        </SheetRow>
         <div className="py-1.5">
-          <p className="pb-1.5 text-sm text-slate-500">
-            {usage.kind === "need" ? "Description du besoin" : "Description du cas"}
-          </p>
-          <StructuredDescription text={entry.description} />
+          <div className="flex items-center justify-between pb-1.5">
+            <p className="text-sm text-slate-500">
+              {usage.kind === "need" ? "Description du besoin" : "Description du cas"}
+            </p>
+            {editable && (
+              <button
+                type="button"
+                onClick={() => setWriting(!writing)}
+                className="cursor-pointer text-sm text-[#2533EC] hover:underline"
+              >
+                {writing ? "Terminé" : "Modifier"}
+              </button>
+            )}
+          </div>
+          {writing ? (
+            <Textarea
+              rows={10}
+              aria-label="Description"
+              value={entry.description}
+              onChange={(event) => set({ description: event.target.value })}
+            />
+          ) : (
+            <StructuredDescription text={entry.description} />
+          )}
         </div>
-        <SheetRow title="Fréquence">
-          <Value text={answerOf(FREQUENCIES, entry.frequency)} />
-        </SheetRow>
-        <SheetRow title="Temps sans IA">
-          <Value text={answerOf(DURATIONS, entry.duration)} />
-        </SheetRow>
-        <SheetRow title="Qui fait la tâche">
-          <Value text={answerOf(WHO, entry.who)} />
-        </SheetRow>
-        <SheetRow title="Outils, documents">
-          <Value text={entry.tools.join(", ")} />
-        </SheetRow>
-        <SheetRow title="Données sensibles">
-          <Value text={SENSITIVE[entry.sensitiveData]} />
-        </SheetRow>
-      </section>
-
-      <section>
-        <SheetSectionTitle>
-          {usage.kind === "need" ? "Besoin" : "Cas mis en place"}
-        </SheetSectionTitle>
+        <SheetRow title="À l'origine">{text("origin", "Qui l'a remonté")}</SheetRow>
         {usage.kind === "need" ? (
           <SheetRow title="Aujourd'hui">
-            <Value text={entry.today} />
+            {text("today", "Comment on fait sans IA")}
           </SheetRow>
         ) : (
           <>
-            <SheetRow title="Avec quoi">
-              <Value text={entry.builtWith} />
-            </SheetRow>
+            <SheetRow title="Avec quoi">{text("builtWith")}</SheetRow>
             <SheetRow title="Personnes qui l'utilisent">
-              <Value text={entry.users} />
-            </SheetRow>
-            <SheetRow title="Temps avec, relecture comprise">
-              <Value text={answerOf(DURATIONS, entry.durationWith)} />
-            </SheetRow>
-            <SheetRow title="Servirait à d'autres">
-              <Value text={entry.reusable} />
+              {editable ? (
+                <Input
+                  type="number"
+                  className="w-24"
+                  value={entry.users ?? ""}
+                  onChange={(event) =>
+                    set({
+                      users:
+                        event.target.value === ""
+                          ? undefined
+                          : Number(event.target.value),
+                    })
+                  }
+                />
+              ) : (
+                <Value text={entry.users} />
+              )}
             </SheetRow>
           </>
         )}
+        <SheetRow title="Fréquence">{range("frequency", FREQUENCIES)}</SheetRow>
+        <SheetRow title="Temps sans IA">{range("duration", DURATIONS)}</SheetRow>
+        {usage.kind === "in_place" && (
+          <SheetRow title="Temps avec, relecture comprise">
+            {range("durationWith", DURATIONS)}
+          </SheetRow>
+        )}
+        <SheetRow title="Qui fait la tâche">{range("who", WHO)}</SheetRow>
+        <SheetRow title="Outils, documents">
+          {editable ? (
+            <Input
+              value={entry.tools.join(", ")}
+              placeholder="Séparés par des virgules"
+              onChange={(event) =>
+                set({
+                  tools: event.target.value
+                    .split(",")
+                    .map((tool) => tool.trim())
+                    .filter(Boolean),
+                })
+              }
+            />
+          ) : (
+            <Value text={entry.tools.join(", ")} />
+          )}
+        </SheetRow>
+        <SheetRow title="Données sensibles">
+          {editable ? (
+            <select
+              className={CHOICE}
+              value={entry.sensitiveData}
+              onChange={(event) =>
+                set({
+                  sensitiveData: event.target.value as EntrySheet["sensitiveData"],
+                })
+              }
+            >
+              {Object.entries(SENSITIVE).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <Value text={SENSITIVE[entry.sensitiveData]} />
+          )}
+        </SheetRow>
+        {usage.kind === "in_place" && (
+          <SheetRow title="Servirait à d'autres">{text("reusable")}</SheetRow>
+        )}
       </section>
     </div>
+  );
+}
+
+function Value({ text }: { text: string | number | undefined | null }) {
+  return text === undefined || text === null || text === "" ? (
+    <span className="text-slate-400">Non renseigné</span>
+  ) : (
+    <span className="text-slate-800">{text}</span>
   );
 }

@@ -106,6 +106,7 @@ export interface Checkpoint {
   points: number[];
   measureSource: string;
   owner: string;
+  notes: string;
 }
 
 export type TestDecision = "keep" | "recommend" | "adjust" | "abandon";
@@ -194,14 +195,12 @@ export const poleOf = (value: Pole) => POLES.find((pole) => pole.value === value
 
 export const LEVELS: readonly Level[] = ["N0", "N1", "N2", "N3"];
 
-export const LEVEL_TEST: Record<
-  Level,
-  { label: string; days: [number, number] | null }
-> = {
-  N0: { label: "pas de test formel", days: null },
-  N1: { label: "4 à 6 semaines", days: [28, 42] },
-  N2: { label: "6 à 8 semaines", days: [42, 56] },
-  N3: { label: "fixée par le comité", days: null },
+/** What is built, said in words: the codes N0 to N3 stay in the data alone. */
+export const LEVEL_NAMES: Record<Level, string> = {
+  N0: "Usage perso",
+  N1: "Usage partagé",
+  N2: "Petit outil",
+  N3: "Projet dev",
 };
 
 export const CATEGORIES: Record<SecurityCategory, string> = {

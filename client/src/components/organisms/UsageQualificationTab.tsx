@@ -1,30 +1,25 @@
 "use client";
 
-import { SecurityCategoryMark } from "@/components/atoms/SecurityCategoryMark";
 import { SheetRow } from "@/components/atoms/SheetRow";
 import { SheetSectionTitle } from "@/components/atoms/SheetSectionTitle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usageActions } from "@/lib/use-usages";
-import { securityCategory } from "@/lib/usages/category";
 import { CHOICE, PRIMARY, READING } from "@/lib/usages/field";
 import { hours } from "@/lib/usages/gain";
 import {
   LEVELS,
+  LEVEL_NAMES,
   type Level,
   type Qualification,
   type UsageCase,
 } from "@/lib/usages/model";
 import {
-  EFFORTS,
-  QUADRANTS,
   TRACKING_THRESHOLD,
   VALUE_CLASSES,
   hoursFromEntry,
-  quadrant,
   valueClass,
-  type ValueClass,
 } from "@/lib/usages/qualification";
 
 interface UsageQualificationTabProps {
@@ -84,7 +79,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
   const q = usage.qualification;
   const edit = (fields: Partial<Qualification>) =>
     usageActions.edit(usage.id, (one) => Object.assign(one.qualification, fields));
-  const ready = !!(q.needDecision ?? q.inPlaceDecision) && q.reason.trim() !== "";
+  const ready = !!(q.needDecision ?? q.inPlaceDecision);
 
   const lock = !editable && (
     <p className="mb-3 rounded-md bg-[#EEEFFD] px-3 py-2 text-xs text-[#6265EE]">
@@ -99,7 +94,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
           value={q.reason}
           disabled={!editable}
           onChange={(event) => edit({ reason: event.target.value })}
-          placeholder="Pourquoi, y compris quand c'est non"
+          placeholder="Un mot sur la décision (facultatif)"
         />
       </SheetRow>
       {editable && (
@@ -199,7 +194,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
               ))}
             </select>
           </SheetRow>
-          <SheetRow title="Niveau">
+          <SheetRow title="Type de réponse">
             <LevelChoice
               value={q.level}
               disabled={!editable}
@@ -212,40 +207,12 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
     );
   }
 
-  const presumedComplete = !!(
-    q.presumed.destination &&
-    q.presumed.data &&
-    q.presumed.commitment
-  );
-  const presumed = presumedComplete ? securityCategory(q.presumed, true) : null;
   const value = valueClass(q.hoursAtStake);
   const fromEntry = hoursFromEntry(usage.entry);
-  const reading = quadrant(q.hoursAtStake, q.effort, q.maturity);
 
   return (
     <div className="flex flex-col gap-4">
       {lock}
-      <div className="grid grid-cols-[1.4fr_1fr] gap-3">
-        <QuadrantGrid value={value} effort={q.effort} />
-        <div className={READING}>
-          <p className="text-xs text-slate-500">Lecture valeur × effort</p>
-          <p className="font-medium text-slate-900">
-            {reading ?? "Renseigner la valeur et l'effort"}
-          </p>
-          {q.qualityStake && (
-            <p className="text-xs text-slate-500">Enjeu qualité ou client noté</p>
-          )}
-          {presumed && (
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600">
-              Catégorie pressentie <SecurityCategoryMark category={presumed.category} />
-              {presumed.category === "D" && (
-                <span className="font-medium text-red-700">à signaler</span>
-              )}
-            </p>
-          )}
-        </div>
-      </div>
-
       <section>
         <SheetSectionTitle>Six étapes</SheetSectionTitle>
         <SheetRow title="1. Porte risque">
@@ -408,50 +375,12 @@ function LevelChoice({
       value={value ?? ""}
       onChange={(event) => onChange((event.target.value || null) as Level | null)}
     >
-      <option value="">Niveau</option>
+      <option value="">Type de réponse</option>
       {LEVELS.map((level) => (
-        <option key={level}>{level}</option>
+        <option key={level} value={level}>
+          {LEVEL_NAMES[level]}
+        </option>
       ))}
     </select>
-  );
-}
-
-function QuadrantGrid({
-  value,
-  effort,
-}: {
-  value: ValueClass | null;
-  effort: string | null;
-}) {
-  const rows: ValueClass[] = ["high", "moderate", "below"];
-  return (
-    <div className="grid grid-cols-[auto_repeat(3,1fr)] gap-0.5 text-center text-[11px]">
-      <span />
-      {Object.values(EFFORTS).map((label) => (
-        <span key={label} className="py-1 font-medium text-slate-500">
-          {label}
-        </span>
-      ))}
-      {rows.map((row) => [
-        <span
-          key={row}
-          className="pr-1.5 text-right font-medium text-slate-500 self-center"
-        >
-          {row === "below" ? "< 2 h" : VALUE_CLASSES[row]}
-        </span>,
-        ...(["low", "medium", "high"] as const).map((column) => (
-          <span
-            key={`${row}-${column}`}
-            className={`rounded border px-1 py-1.5 leading-tight ${
-              value === row && effort === column
-                ? "border-[#2533EC] bg-[#2533EC] font-medium text-white"
-                : "border-slate-200 text-slate-600"
-            }`}
-          >
-            {QUADRANTS[row][column]}
-          </span>
-        )),
-      ])}
-    </div>
   );
 }

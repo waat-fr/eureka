@@ -25,7 +25,13 @@ import {
 } from "@/lib/usages/figures";
 import { shortMonth } from "@/lib/usages/dates";
 import { caseGain, expectedCaseGain, hours } from "@/lib/usages/gain";
-import { EXIT_STATUSES, LEVELS, STATUSES, type UsageStatus } from "@/lib/usages/model";
+import {
+  EXIT_STATUSES,
+  LEVELS,
+  LEVEL_NAMES,
+  STATUSES,
+  type UsageStatus,
+} from "@/lib/usages/model";
 import { quadrant } from "@/lib/usages/qualification";
 
 const money = (value: number) => `${Math.round(value).toLocaleString("fr-FR")} €`;
@@ -282,11 +288,11 @@ export function UsageFiguresPage() {
           ))}
         </Block>
 
-        <Block title="Cas par niveau">
+        <Block title="Cas par type de réponse">
           {LEVELS.map((level) => (
             <CountBar
               key={level}
-              label={level}
+              label={LEVEL_NAMES[level]}
               count={
                 cases.filter(
                   (one) => one.level === level && !EXIT_STATUSES.includes(one.status),

@@ -39,6 +39,7 @@ const checkpoint = (fields: Partial<Checkpoint> = {}): Checkpoint => ({
   points: [],
   measureSource: "",
   owner: "",
+  notes: "",
   ...fields,
 });
 

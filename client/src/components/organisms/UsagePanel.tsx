@@ -15,15 +15,27 @@ import { UsageHistoryTab } from "@/components/organisms/UsageHistoryTab";
 import { UsageMovePrompt } from "@/components/organisms/UsageMovePrompt";
 import { UsageQualificationTab } from "@/components/organisms/UsageQualificationTab";
 import { UsageTargetsTab } from "@/components/organisms/UsageTargetsTab";
-import { UsageTestTab } from "@/components/organisms/UsageTestTab";
 import { UsageTimeTab } from "@/components/organisms/UsageTimeTab";
+import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usageActions, type PendingMove, type UsageTab } from "@/lib/use-usages";
 import { nextDue } from "@/lib/usages/schedule";
 import { caseCategory } from "@/lib/usages/category";
 import { longDate } from "@/lib/usages/dates";
 import { caseGain, hours } from "@/lib/usages/gain";
-import { EXIT_STATUSES, type UsageCase } from "@/lib/usages/model";
+import { CHOICE } from "@/lib/usages/field";
+import {
+  EXIT_STATUSES,
+  LEVELS,
+  LEVEL_NAMES,
+  POLES,
+  STATUSES,
+  type Level,
+  type Pole,
+  type UsageCase,
+  type UsageStatus,
+} from "@/lib/usages/model";
+import { EXIT } from "@/lib/usages/moves";
 
 interface UsagePanelProps {
   usage: UsageCase;
@@ -39,8 +51,7 @@ interface UsagePanelProps {
 const TABS: [UsageTab, string][] = [
   ["entry", "Fiche"],
   ["qualification", "Qualification"],
-  ["checkpoint", "Sécurisation"],
-  ["test", "Test"],
+  ["checkpoint", "Développement"],
   ["targets", "Cibles et gain"],
   ["time", "Temps passé"],
   ["connection", "Branchement"],
@@ -62,12 +73,14 @@ export function UsagePanel({
 }: UsagePanelProps) {
   const due = nextDue(usage);
   const gain = usage.targets.length > 0 ? caseGain(usage) : null;
-  const proposed =
-    move && usage.status === "testing"
-      ? (({ kept: "keep", recommended: "recommend", abandoned: "abandon" } as const)[
-          move.to as "kept" | "recommended" | "abandoned"
-        ] ?? null)
-      : null;
+  const writes = isSuper && !isPreview;
+  const edit = (change: (one: UsageCase) => void) =>
+    usageActions.edit(usage.id, change);
+  const moveTo = (status: UsageStatus) =>
+    void usageActions.requestMove(
+      usage.id,
+      EXIT_STATUSES.includes(status) ? EXIT : status,
+    );
 
   return (
     <SidePanel label={usage.name} onClose={usageActions.close}>
@@ -78,7 +91,20 @@ export function UsagePanel({
               {usage.id} · {usage.kind === "need" ? "Besoin" : "Cas mis en place"} ·
               déposé le {longDate(usage.createdOn)}
             </p>
-            <h2 className="text-lg font-semibold text-slate-900">{usage.name}</h2>
+            {writes ? (
+              <Input
+                aria-label="Nom du cas"
+                value={usage.name}
+                onChange={(event) =>
+                  edit((one) => {
+                    one.name = event.target.value;
+                  })
+                }
+                className="mt-0.5 h-auto border-transparent px-1 py-0.5 -ml-1 text-lg font-semibold text-slate-900 shadow-none hover:border-slate-300 md:text-lg"
+              />
+            ) : (
+              <h2 className="text-lg font-semibold text-slate-900">{usage.name}</h2>
+            )}
           </div>
           <button
             type="button"
@@ -92,13 +118,71 @@ export function UsagePanel({
 
         <dl className="mt-3 grid grid-cols-4 gap-x-4 gap-y-2 text-sm">
           <Fact term="Statut">
-            <UsageStatusMark status={usage.status} />
+            {writes ? (
+              <select
+                aria-label="Statut"
+                className={`${CHOICE} w-full`}
+                value={usage.status}
+                onChange={(event) => moveTo(event.target.value as UsageStatus)}
+              >
+                {(Object.keys(STATUSES) as UsageStatus[])
+                  .filter((status) => status !== "project" || usage.status === status)
+                  .map((status) => (
+                    <option key={status} value={status}>
+                      {STATUSES[status].label}
+                    </option>
+                  ))}
+              </select>
+            ) : (
+              <UsageStatusMark status={usage.status} />
+            )}
           </Fact>
           <Fact term="Pôle">
-            <PoleMark pole={usage.pole} />
+            {writes ? (
+              <select
+                aria-label="Pôle"
+                className={`${CHOICE} w-full`}
+                value={usage.pole}
+                onChange={(event) =>
+                  edit((one) => {
+                    one.pole = event.target.value as Pole;
+                  })
+                }
+              >
+                {POLES.map((pole) => (
+                  <option key={pole.value} value={pole.value}>
+                    {pole.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <PoleMark pole={usage.pole} />
+            )}
           </Fact>
-          <Fact term="Niveau">
-            {usage.level ? <LevelMark level={usage.level} /> : "·"}
+          <Fact term="Type de réponse">
+            {writes ? (
+              <select
+                aria-label="Type de réponse"
+                className={`${CHOICE} w-full`}
+                value={usage.level ?? ""}
+                onChange={(event) =>
+                  edit((one) => {
+                    one.level = (event.target.value || null) as Level | null;
+                  })
+                }
+              >
+                <option value="">À définir</option>
+                {LEVELS.map((level) => (
+                  <option key={level} value={level}>
+                    {LEVEL_NAMES[level]}
+                  </option>
+                ))}
+              </select>
+            ) : usage.level ? (
+              <LevelMark level={usage.level} />
+            ) : (
+              "·"
+            )}
           </Fact>
           <Fact term="Catégorie">
             {caseCategory(usage) ? (
@@ -108,7 +192,21 @@ export function UsagePanel({
             )}
           </Fact>
           <Fact term="Propriétaire">
-            <OwnerMark owner={usage.owner} />
+            {writes ? (
+              <Input
+                aria-label="Propriétaire"
+                value={usage.owner}
+                placeholder="À nommer"
+                onChange={(event) =>
+                  edit((one) => {
+                    one.owner = event.target.value;
+                  })
+                }
+                className="h-8"
+              />
+            ) : (
+              <OwnerMark owner={usage.owner} />
+            )}
           </Fact>
           <Fact term="Gain">
             <span className="tabular-nums">
@@ -142,10 +240,8 @@ export function UsagePanel({
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         {move && isSuper && (
           <UsageMovePrompt
-            key={`${usage.id}:${move.to}`}
+            key={usage.id}
             usage={usage}
-            to={move.to}
-            today={today}
             candidates={all.filter(
               (one) => one.id !== usage.id && !EXIT_STATUSES.includes(one.status),
             )}
@@ -191,22 +287,11 @@ export function UsagePanel({
           </p>
         )}
 
-        {tab === "entry" && <UsageEntryTab usage={usage} />}
+        {tab === "entry" && <UsageEntryTab usage={usage} editable={writes} />}
         {tab === "qualification" && (
           <UsageQualificationTab usage={usage} editable={isSuper} />
         )}
-        {tab === "checkpoint" && (
-          <UsageCheckpointTab usage={usage} canOverride={isSuper} />
-        )}
-        {tab === "test" && (
-          <UsageTestTab
-            key={`${usage.id}:${proposed ?? ""}`}
-            usage={usage}
-            today={today}
-            editable={isSuper}
-            proposed={proposed}
-          />
-        )}
+        {tab === "checkpoint" && <UsageCheckpointTab usage={usage} editable={writes} />}
         {tab === "targets" && <UsageTargetsTab usage={usage} editable={isSuper} />}
         {tab === "time" && (
           <UsageTimeTab usage={usage} today={today} canDeclare={!isPreview} />

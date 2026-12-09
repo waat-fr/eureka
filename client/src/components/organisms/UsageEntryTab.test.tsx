@@ -43,4 +43,17 @@ describe("UsageEntryTab", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("listitem")).toHaveTextContent("un skill");
   });
+
+  it("lets the super champion correct the answers in place", () => {
+    render(<UsageEntryTab usage={filed({ frequency: 1, who: null })} editable />);
+
+    expect(screen.getByDisplayValue("chaque jour")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Modifier" })).toBeInTheDocument();
+  });
+
+  it("reads the sheet as one list, without a common part beside the need", () => {
+    render(<UsageEntryTab usage={filed({})} />);
+
+    expect(screen.queryByText("Partie commune")).not.toBeInTheDocument();
+  });
 });
