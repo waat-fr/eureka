@@ -62,7 +62,7 @@ export function UsageFiguresPage() {
       one.targets.length > 0 && ["kept", "recommended", "testing"].includes(one.status),
   );
   const waiting = cases
-    .filter((one) => one.status === "need")
+    .filter((one) => one.kind === "need" && ["need", "qualifying"].includes(one.status))
     .map((one) => ({
       one,
       reading:

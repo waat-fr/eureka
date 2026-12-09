@@ -38,8 +38,13 @@ import {
   type UsageKind,
   type UsageStatus,
 } from "@/lib/usages/model";
-import { EXIT, type MoveTarget } from "@/lib/usages/moves";
-import { dropOn, type Phase } from "@/lib/usages/pipeline";
+import {
+  EXIT,
+  awaitsConfirmation,
+  moveStep,
+  type MoveTarget,
+} from "@/lib/usages/moves";
+import { dropOn, statusAfterQualification, type Phase } from "@/lib/usages/pipeline";
 
 /**
  * The use cases, read from the API, and what the screens are doing with them.
@@ -82,6 +87,11 @@ interface UsagesState {
   filters: UsageFilters;
   exitsOpen: boolean;
   drafts: Record<string, UsageCase>;
+  /**
+   * The status a case is being moved to, shown at once: the card lands in its
+   * new column as it is dropped, not when the server has answered.
+   */
+  moving: Record<string, UsageStatus>;
   error: string | null;
 }
 
@@ -101,6 +111,7 @@ let state: UsagesState = {
   filters: NO_FILTER,
   exitsOpen: false,
   drafts: {},
+  moving: {},
   error: null,
 };
 
@@ -198,6 +209,7 @@ async function moveTo(
   reason: string,
   mergedInto?: string,
 ) {
+  set({ moving: { ...state.moving, [id]: status } });
   try {
     await flush(id);
     await changeUsageCaseStatus(id, {
@@ -209,6 +221,10 @@ async function moveTo(
     set({ error: null });
   } catch (error) {
     failed(error);
+  } finally {
+    const rest = { ...state.moving };
+    delete rest[id];
+    set({ moving: rest });
   }
 }
 
@@ -260,26 +276,34 @@ export const usageActions = {
     set({ error: null });
   },
 
-  /** A card dropped on a column: open the case on the step that decides it. */
-  requestMove(id: string, to: MoveTarget) {
+  /**
+   * A move asked for: open the case on the step that decides it. A move that
+   * needs nothing more is made at once, and the case opens where work goes on.
+   */
+  async requestMove(id: string, to: MoveTarget) {
     const one = current(id);
     if (!one || one.status === to) return;
     const tab: UsageTab =
       one.status === "testing" && ["kept", "recommended", "abandoned"].includes(to)
         ? "test"
-        : to === "testing"
-          ? "checkpoint"
-          : "history";
+        : to === "qualifying"
+          ? "qualification"
+          : to === "testing" || to === "in_development"
+            ? "checkpoint"
+            : "history";
+    const step = moveStep(one, to);
+    if (step.kind === "direct" && to !== EXIT) {
+      set({ openId: id, tab, move: null, creating: false });
+      return moveTo(id, to, step.reason);
+    }
     set({ openId: id, tab, move: { to }, creating: false });
   },
 
-  /** A card dropped on a phase: open the step that phase is reached by. */
+  /** A card dropped on a phase: ask for the move that phase stands for. */
   dropOnPhase(id: string, phase: Phase | typeof EXIT) {
     const one = current(id);
-    if (!one) return;
-    const drop = dropOn(one, phase);
-    if (drop.kind === "open") usageActions.open(id, drop.tab);
-    if (drop.kind === "move") usageActions.requestMove(id, drop.to);
+    const to = one && dropOn(one, phase);
+    if (to) void usageActions.requestMove(id, to);
   },
 
   cancelMove() {
@@ -321,10 +345,17 @@ export const usageActions = {
     change(id, (one) => {
       if (one.qualification.level) one.level = one.qualification.level;
     });
-    const q = current(id)?.qualification;
-    if (q?.needDecision === "no") return moveTo(id, "abandoned", q.reason);
-    await flush(id);
-    if (q?.needDecision === "merged") set({ move: { to: EXIT }, tab: "history" });
+    const one = current(id);
+    if (!one) return;
+    const q = one.qualification;
+    if (q.needDecision === "merged") {
+      await flush(id);
+      return set({ move: { to: EXIT }, tab: "history" });
+    }
+    const next = statusAfterQualification(one);
+    if (next) await moveTo(id, next, q.reason);
+    else await flush(id);
+    if (next === "in_development") set({ tab: "checkpoint" });
   },
 
   async decideTest(id: string, decision: TestDecision) {
@@ -406,7 +437,16 @@ export function useUsages() {
     client = queryClient;
   }, [fromServer, queryClient]);
 
-  const cases = fromServer.map((one) => ui.drafts[one.id] ?? one);
+  const cases = fromServer.map((one) => {
+    const shown = ui.drafts[one.id] ?? one;
+    const asked = ui.openId === one.id ? ui.move?.to : undefined;
+    const held =
+      asked && asked !== EXIT && awaitsConfirmation(moveStep(shown, asked))
+        ? asked
+        : undefined;
+    const status: UsageStatus | undefined = ui.moving[one.id] ?? held;
+    return status ? { ...shown, status } : shown;
+  });
   const isManager = holds(user?.role, "MANAGER");
   const isSuper = isManager && ui.preview === null;
   const { filters } = ui;

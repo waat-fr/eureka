@@ -10,6 +10,8 @@
 export type UsageStatus =
   | "need"
   | "reported"
+  | "qualifying"
+  | "in_development"
   | "testing"
   | "kept"
   | "recommended"
@@ -167,7 +169,9 @@ export const EXIT_STATUSES: readonly UsageStatus[] = [
 /** Every status, in the order a case travels them. */
 export const STATUSES: Record<UsageStatus, { label: string; dot: string }> = {
   need: { label: "Besoin", dot: "bg-slate-400" },
-  reported: { label: "Signalé", dot: "bg-[#6265EE]" },
+  reported: { label: "Signalé", dot: "bg-slate-400" },
+  qualifying: { label: "En qualification", dot: "bg-[#6265EE]" },
+  in_development: { label: "En développement", dot: "bg-[#2533EC]" },
   testing: { label: "En test", dot: "bg-amber-500" },
   kept: { label: "Gardé", dot: "bg-[#2BE9A3]" },
   recommended: { label: "Recommandé", dot: "bg-emerald-600" },

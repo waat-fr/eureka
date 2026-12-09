@@ -189,6 +189,23 @@ async def test_a_champion_does_not_qualify(client: Client) -> None:
     assert response.status_code == 403
 
 
+async def test_a_case_goes_through_qualification_then_development(
+    client: Client,
+) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    for status in ("qualifying", "in_development"):
+        moved = await client.http.post(
+            f"{URL}/{code}/status", json={"status": status, "reason": "Au point"}
+        )
+        assert moved.status_code == 200, moved.text
+    assert [line["status"] for line in moved.json()["history"]] == [
+        "need",
+        "qualifying",
+        "in_development",
+    ]
+
+
 async def test_the_super_champion_qualifies_tests_and_keeps(client: Client) -> None:
     code = await a_case(client)
     client.signed_in_as(SUPER)

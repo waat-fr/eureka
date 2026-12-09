@@ -13,6 +13,8 @@ export type UsageStatus = (typeof UsageStatus)[keyof typeof UsageStatus];
 export const UsageStatus = {
   need: "need",
   reported: "reported",
+  qualifying: "qualifying",
+  in_development: "in_development",
   testing: "testing",
   kept: "kept",
   recommended: "recommended",

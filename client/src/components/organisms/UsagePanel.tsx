@@ -170,7 +170,7 @@ export function UsagePanel({
             Gardé pour sa cible.
             <button
               type="button"
-              onClick={() => usageActions.requestMove(usage.id, "recommended")}
+              onClick={() => void usageActions.requestMove(usage.id, "recommended")}
               className="shrink-0 cursor-pointer text-[#2533EC] hover:underline"
             >
               Recommander à d&apos;autres équipes

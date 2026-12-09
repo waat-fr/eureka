@@ -40,6 +40,8 @@ class UsageStatus(StrEnum):
 
     NEED = "need"
     REPORTED = "reported"
+    QUALIFYING = "qualifying"
+    IN_DEVELOPMENT = "in_development"
     TESTING = "testing"
     KEPT = "kept"
     RECOMMENDED = "recommended"
