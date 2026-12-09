@@ -1,0 +1,1336 @@
+{
+  "cases": [
+    {
+      "id": "CU-2026-003",
+      "name": "Pré-remplissage de BPU",
+      "kind": "in_place",
+      "pole": "tertiary",
+      "champion": "Champion Tertiaire",
+      "owner": "Champion Tertiaire",
+      "created_on": "2026-07-29",
+      "status": "recommended",
+      "level": "N1",
+      "build_hours": 24,
+      "entry": {
+        "origin": "Un chargé d'affaires Tertiaire",
+        "frequency": 2,
+        "duration": 3,
+        "who": 1,
+        "tools": [
+          "Excel",
+          "Sellsy",
+          "PDF"
+        ],
+        "sensitive_data": "yes",
+        "description": "Un skill pré-remplit le BPU à partir de notre grille de prix. Avant, on passait 3 h par BPU à recopier nos prix.",
+        "built_with": "skill",
+        "users": 4,
+        "duration_with": 1,
+        "reusable": "oui"
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {},
+        "exists": null,
+        "hours_at_stake": 15,
+        "effort": null,
+        "maturity": null,
+        "quality_stake": false,
+        "level": "N1",
+        "need_decision": null,
+        "in_place_decision": "tracked_and_shared",
+        "reusable": "oui",
+        "reason": "Gain au-dessus du seuil, même tâche dans d'autres pôles."
+      },
+      "checkpoint": {
+        "answers": {
+          "destination": "client",
+          "review": "always",
+          "correction": "easy",
+          "volume": "one",
+          "data": "orange",
+          "commitment": "commitment"
+        },
+        "override": null,
+        "override_reason": "",
+        "measures": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "points": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "measure_source": "Trace dans l'outil métier",
+        "owner": "Champion Tertiaire"
+      },
+      "test": {
+        "start": "2026-08-12",
+        "end": "2026-09-23",
+        "business_criterion": "80 % des lignes du BPU remplies juste",
+        "criteria_met": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "decision": "recommend",
+        "reason": "Critères atteints, une autre équipe fait la même tâche.",
+        "adjusted": false,
+        "recommend_checks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "targets": [
+        {
+          "people": 6,
+          "frequency": 8,
+          "period": "month",
+          "per_person": false,
+          "minutes_before": 180,
+          "minutes_after": 45,
+          "completion_rate": 0.85,
+          "confidence": "estimated",
+          "expected_frequency": 10,
+          "expected_minutes_saved": 150,
+          "counter": null,
+          "name": "Chargés d'affaires Tertiaire"
+        },
+        {
+          "people": 3,
+          "frequency": 4,
+          "period": "month",
+          "per_person": false,
+          "minutes_before": 60,
+          "minutes_after": 20,
+          "completion_rate": 0.8,
+          "confidence": "declared",
+          "expected_frequency": 4,
+          "expected_minutes_saved": 40,
+          "counter": null,
+          "name": "ADV / CSM Tertiaire"
+        }
+      ],
+      "next_review": "2026-12-24",
+      "months_without_use": 0,
+      "interested": 1,
+      "history": [
+        {
+          "date": "2026-07-29",
+          "status": "reported",
+          "by": "Champion Tertiaire",
+          "reason": ""
+        },
+        {
+          "date": "2026-08-12",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Point de passage validé, catégorie B"
+        },
+        {
+          "date": "2026-09-23",
+          "status": "kept",
+          "by": "Super champion",
+          "reason": "Critères atteints"
+        },
+        {
+          "date": "2026-10-07",
+          "status": "recommended",
+          "by": "Super champion",
+          "reason": "Même tâche dans un autre pôle"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-005",
+      "name": "Lecture de photos de disjoncteur",
+      "kind": "in_place",
+      "pole": "operations",
+      "champion": "Champion Opérations",
+      "owner": "Champion Opérations",
+      "created_on": "2026-07-25",
+      "status": "kept",
+      "level": "N1",
+      "build_hours": 16,
+      "entry": {
+        "origin": "Un chargé d'études IRVE",
+        "frequency": 1,
+        "duration": 1,
+        "who": 1,
+        "tools": [
+          "photos"
+        ],
+        "sensitive_data": "no",
+        "description": "Le skill analyse-disjoncteur lit la photo du tableau : mono ou tri, calibre, puissance disponible.",
+        "built_with": "skill",
+        "users": 5,
+        "duration_with": 0,
+        "reusable": "avec adaptation"
+      },
+      "qualification": {
+        "risk": "no",
+        "presumed": {},
+        "exists": null,
+        "hours_at_stake": 6,
+        "effort": null,
+        "maturity": null,
+        "quality_stake": false,
+        "level": "N1",
+        "need_decision": null,
+        "in_place_decision": "tracked",
+        "reusable": "avec adaptation",
+        "reason": "Au-dessus du seuil de suivi."
+      },
+      "checkpoint": {
+        "answers": {
+          "destination": "internal",
+          "review": "always",
+          "correction": "easy",
+          "volume": "one",
+          "data": "green",
+          "commitment": "none"
+        },
+        "override": null,
+        "override_reason": "",
+        "measures": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          7
+        ],
+        "points": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "measure_source": "Estimation revue tous les 3 mois",
+        "owner": "Champion Opérations"
+      },
+      "test": {
+        "start": "2026-08-06",
+        "end": "2026-09-10",
+        "business_criterion": "Moins de 5 % de photos mal lues",
+        "criteria_met": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "decision": "keep",
+        "reason": "Critères atteints.",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [
+        {
+          "people": 5,
+          "frequency": 15,
+          "period": "week",
+          "per_person": false,
+          "minutes_before": 10,
+          "minutes_after": 3,
+          "completion_rate": 0.9,
+          "confidence": "estimated",
+          "expected_frequency": 18,
+          "expected_minutes_saved": 7,
+          "counter": 240,
+          "name": "Chargés d'études IRVE"
+        }
+      ],
+      "next_review": "2026-10-08",
+      "months_without_use": 0,
+      "interested": 1,
+      "history": [
+        {
+          "date": "2026-07-25",
+          "status": "reported",
+          "by": "Champion Opérations",
+          "reason": ""
+        },
+        {
+          "date": "2026-08-06",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Catégorie A"
+        },
+        {
+          "date": "2026-09-10",
+          "status": "kept",
+          "by": "Super champion",
+          "reason": "Critères atteints"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-004",
+      "name": "Export Hiveo automatique",
+      "kind": "in_place",
+      "pole": "operations",
+      "champion": "Champion Opérations",
+      "owner": "Super champion",
+      "created_on": "2026-08-01",
+      "status": "kept",
+      "level": "N2",
+      "build_hours": 20,
+      "entry": {
+        "origin": "Un exploitant",
+        "frequency": 1,
+        "duration": 2,
+        "who": 1,
+        "tools": [
+          "Excel"
+        ],
+        "sensitive_data": "no",
+        "description": "Un script exporte chaque jour les données Hiveo vers un fichier partagé.",
+        "built_with": "script ou petit outil",
+        "users": 1,
+        "duration_with": 0,
+        "reusable": "non"
+      },
+      "qualification": {
+        "risk": "no",
+        "presumed": {},
+        "exists": null,
+        "hours_at_stake": 9,
+        "effort": null,
+        "maturity": null,
+        "quality_stake": false,
+        "level": "N2",
+        "need_decision": null,
+        "in_place_decision": "tracked",
+        "reusable": "non",
+        "reason": "Au-dessus du seuil."
+      },
+      "checkpoint": {
+        "answers": {
+          "destination": "internal",
+          "review": "never",
+          "correction": "easy",
+          "volume": "one",
+          "data": "green",
+          "commitment": "none"
+        },
+        "override": null,
+        "override_reason": "",
+        "measures": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "points": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "measure_source": "Journal d'exécution",
+        "owner": "Super champion, référent exploitation"
+      },
+      "test": {
+        "start": "2026-08-18",
+        "end": "2026-10-06",
+        "business_criterion": "",
+        "criteria_met": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "decision": "keep",
+        "reason": "Tourne chaque jour sans reprise.",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [
+        {
+          "people": 2,
+          "frequency": 1,
+          "period": "day",
+          "per_person": false,
+          "minutes_before": 30,
+          "minutes_after": 2,
+          "completion_rate": 0.95,
+          "confidence": "measured",
+          "expected_frequency": 1,
+          "expected_minutes_saved": 28,
+          "counter": 0,
+          "name": "Exploitation"
+        }
+      ],
+      "next_review": "2027-01-06",
+      "months_without_use": 2,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-08-01",
+          "status": "reported",
+          "by": "Champion Opérations",
+          "reason": ""
+        },
+        {
+          "date": "2026-08-18",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Catégorie B, journal en place"
+        },
+        {
+          "date": "2026-10-06",
+          "status": "kept",
+          "by": "Super champion",
+          "reason": "Critères atteints"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-008",
+      "name": "Relevé de recharges en note de frais",
+      "kind": "need",
+      "pole": "support",
+      "champion": "Champion Support",
+      "owner": "Super champion",
+      "created_on": "2026-09-16",
+      "status": "testing",
+      "level": "N2",
+      "build_hours": 18,
+      "entry": {
+        "origin": "Un technicien support",
+        "frequency": 2,
+        "duration": 2,
+        "who": 1,
+        "tools": [
+          "Excel",
+          "mails"
+        ],
+        "sensitive_data": "yes",
+        "description": "Relever à la main les recharges à rembourser en note de frais prend du temps chaque mois.",
+        "today": "Relevé manuel dans un tableau Excel."
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {
+          "destination": "internal",
+          "data": "orange",
+          "commitment": "commitment"
+        },
+        "exists": "no",
+        "hours_at_stake": 12,
+        "effort": "medium",
+        "maturity": "ready",
+        "quality_stake": false,
+        "level": "N2",
+        "need_decision": "go",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Valeur modérée, données prêtes, construit par le super champion."
+      },
+      "checkpoint": {
+        "answers": {
+          "destination": "internal",
+          "review": "always",
+          "correction": "easy",
+          "volume": "tens",
+          "data": "orange",
+          "commitment": "commitment"
+        },
+        "override": null,
+        "override_reason": "",
+        "measures": [
+          0,
+          1,
+          3
+        ],
+        "points": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "measure_source": "Journal d'exécution",
+        "owner": "Super champion, référent Support"
+      },
+      "test": {
+        "start": "2026-10-21",
+        "end": "2026-12-15",
+        "business_criterion": "Aucun écart de remboursement constaté",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [
+        {
+          "people": 4,
+          "frequency": 30,
+          "period": "month",
+          "per_person": false,
+          "minutes_before": 20,
+          "minutes_after": 2,
+          "completion_rate": 0.9,
+          "confidence": "measured",
+          "expected_frequency": 40,
+          "expected_minutes_saved": 18,
+          "counter": 28,
+          "name": "Techniciens support"
+        }
+      ],
+      "next_review": "2026-12-15",
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-09-16",
+          "status": "need",
+          "by": "Champion Support",
+          "reason": ""
+        },
+        {
+          "date": "2026-09-30",
+          "status": "need",
+          "by": "Super champion",
+          "reason": "Qualifié : on y va, N2"
+        },
+        {
+          "date": "2026-10-21",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Catégorie B, fin le 31/05"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-009",
+      "name": "Plans de calepinage déposés dans Sellsy",
+      "kind": "need",
+      "pole": "tertiary",
+      "champion": "Champion Tertiaire",
+      "owner": "Super champion",
+      "created_on": "2026-09-01",
+      "status": "testing",
+      "level": "N2",
+      "build_hours": 30,
+      "entry": {
+        "origin": "Le bureau d'études Tertiaire",
+        "frequency": 2,
+        "duration": 3,
+        "who": 1,
+        "tools": [
+          "Sellsy",
+          "PDF"
+        ],
+        "sensitive_data": "yes",
+        "description": "Produire les plans de calepinage UB à partir des études d'implantation, puis les déposer un par un dans Sellsy.",
+        "today": "Plans faits à la main puis déposés un par un."
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {
+          "destination": "system",
+          "data": "orange",
+          "commitment": "none"
+        },
+        "exists": "no",
+        "hours_at_stake": 14,
+        "effort": "medium",
+        "maturity": "ready",
+        "quality_stake": true,
+        "level": "N2",
+        "need_decision": "go",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Valeur modérée, enjeu qualité pour le client."
+      },
+      "checkpoint": {
+        "answers": {
+          "destination": "system",
+          "review": "always",
+          "correction": "effort",
+          "volume": "tens",
+          "data": "orange",
+          "commitment": "none"
+        },
+        "override": null,
+        "override_reason": "",
+        "measures": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "points": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "measure_source": "Trace dans l'outil métier",
+        "owner": "Super champion, référent bureau d'études"
+      },
+      "test": {
+        "start": "2026-09-29",
+        "end": "2026-11-24",
+        "business_criterion": "Aucun plan déposé sur la mauvaise affaire",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [
+        {
+          "people": 3,
+          "frequency": 12,
+          "period": "month",
+          "per_person": false,
+          "minutes_before": 90,
+          "minutes_after": 20,
+          "completion_rate": 0.8,
+          "confidence": "estimated",
+          "expected_frequency": 15,
+          "expected_minutes_saved": 70,
+          "counter": null,
+          "name": "Bureau d'études Tertiaire"
+        }
+      ],
+      "next_review": "2026-11-24",
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-09-01",
+          "status": "need",
+          "by": "Champion Tertiaire",
+          "reason": ""
+        },
+        {
+          "date": "2026-09-15",
+          "status": "need",
+          "by": "Super champion",
+          "reason": "Qualifié : on y va, N2"
+        },
+        {
+          "date": "2026-09-29",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Catégorie C, accord de l'admin Sellsy"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-011",
+      "name": "Comptes rendus de visite avec un projet Claude",
+      "kind": "in_place",
+      "pole": "co_ownership",
+      "champion": "Champion Copropriété",
+      "owner": "Champion Copropriété",
+      "created_on": "2026-11-17",
+      "status": "reported",
+      "level": "N0",
+      "build_hours": 0,
+      "entry": {
+        "origin": "Un chargé d'affaires Copropriété",
+        "frequency": 2,
+        "duration": 2,
+        "who": 1,
+        "tools": [
+          "mails",
+          "autre"
+        ],
+        "sensitive_data": "yes",
+        "description": "J'ai un projet Claude qui prépare mes comptes rendus de visite à partir de mes notes.",
+        "built_with": "projet Claude",
+        "users": 3,
+        "duration_with": 1,
+        "reusable": "avec adaptation"
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {},
+        "exists": null,
+        "hours_at_stake": null,
+        "effort": null,
+        "maturity": null,
+        "quality_stake": false,
+        "level": null,
+        "need_decision": null,
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": ""
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": ""
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": "2026-12-10",
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-11-17",
+          "status": "reported",
+          "by": "Champion Copropriété",
+          "reason": "Utilisé par 3 personnes"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-012",
+      "name": "Mise à jour de fiches HubSpot en masse",
+      "kind": "need",
+      "pole": "customer_service",
+      "champion": "Champion Service client",
+      "owner": "Champion Service client",
+      "created_on": "2026-09-08",
+      "status": "need",
+      "level": "N2",
+      "build_hours": 0,
+      "entry": {
+        "origin": "Un conseiller service client",
+        "frequency": 3,
+        "duration": 3,
+        "who": 2,
+        "tools": [
+          "HubSpot",
+          "Excel"
+        ],
+        "sensitive_data": "yes",
+        "description": "Corriger à la main des centaines de fiches contact dans HubSpot après chaque campagne.",
+        "today": "Correction fiche par fiche."
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {
+          "destination": "system",
+          "data": "red",
+          "commitment": "none"
+        },
+        "exists": "no",
+        "hours_at_stake": 22,
+        "effort": "medium",
+        "maturity": "not_ready",
+        "quality_stake": false,
+        "level": "N2",
+        "need_decision": "waiting",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Données contact pas fiables ; pas d'environnement de test HubSpot."
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": ""
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": "2027-03-08",
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-09-08",
+          "status": "need",
+          "by": "Champion Service client",
+          "reason": ""
+        },
+        {
+          "date": "2026-09-22",
+          "status": "need",
+          "by": "Super champion",
+          "reason": "En attente : donnée pas prête"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-013",
+      "name": "Agent sur les flux support",
+      "kind": "need",
+      "pole": "support",
+      "champion": "Champion Support",
+      "owner": "Super champion",
+      "created_on": "2026-10-27",
+      "status": "need",
+      "level": "N3",
+      "build_hours": 0,
+      "entry": {
+        "origin": "Le responsable support",
+        "frequency": 0,
+        "duration": 1,
+        "who": 2,
+        "tools": [
+          "Zendesk",
+          "mails"
+        ],
+        "sensitive_data": "yes",
+        "description": "Trier et pré-répondre aux demandes entrantes du support, qui grossissent avec le parc.",
+        "today": "Tri manuel de la file Zendesk."
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {
+          "destination": "client",
+          "data": "orange",
+          "commitment": "none"
+        },
+        "exists": "no",
+        "hours_at_stake": 60,
+        "effort": "high",
+        "maturity": "unclear",
+        "quality_stake": true,
+        "level": "N3",
+        "need_decision": "go",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Valeur forte, effort fort : dossier N3 pour le comité de juin."
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": ""
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": "2026-12-29",
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-10-27",
+          "status": "need",
+          "by": "Champion Support",
+          "reason": ""
+        },
+        {
+          "date": "2026-11-10",
+          "status": "need",
+          "by": "Super champion",
+          "reason": "Dossier N3 préparé pour le comité"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-006",
+      "name": "Synchronisation NetSuite vers Sitetracker",
+      "kind": "need",
+      "pole": "operations",
+      "champion": "Champion Opérations",
+      "owner": "Engineering",
+      "created_on": "2026-08-06",
+      "status": "project",
+      "level": "N3",
+      "build_hours": 0,
+      "entry": {
+        "origin": "Un chef de projet déploiement",
+        "frequency": 1,
+        "duration": 2,
+        "who": 2,
+        "tools": [
+          "NetSuite",
+          "Sitetracker"
+        ],
+        "sensitive_data": "yes",
+        "description": "Ressaisir dans Sitetracker les données déjà saisies dans NetSuite.",
+        "today": "Double saisie."
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {
+          "destination": "system",
+          "data": "orange",
+          "commitment": "none"
+        },
+        "exists": "no",
+        "hours_at_stake": 45,
+        "effort": "high",
+        "maturity": "ready",
+        "quality_stake": false,
+        "level": "N3",
+        "need_decision": "go",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Dossier N3 accepté par le comité du 04/03."
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": "Engineering, référent Opérations"
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": "2026-12-19",
+      "months_without_use": 0,
+      "interested": 2,
+      "history": [
+        {
+          "date": "2026-08-06",
+          "status": "need",
+          "by": "Champion Opérations",
+          "reason": ""
+        },
+        {
+          "date": "2026-08-20",
+          "status": "need",
+          "by": "Super champion",
+          "reason": "Dossier N3 préparé"
+        },
+        {
+          "date": "2026-09-18",
+          "status": "project",
+          "by": "Comité IA",
+          "reason": "Confié à Engineering"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-007",
+      "name": "Relance de facture envoyée seule",
+      "kind": "need",
+      "pole": "landlords",
+      "champion": "Super champion",
+      "owner": "Super champion",
+      "created_on": "2026-08-18",
+      "status": "abandoned",
+      "level": "N2",
+      "build_hours": 22,
+      "entry": {
+        "origin": "L'équipe facturation Bailleurs",
+        "frequency": 2,
+        "duration": 1,
+        "who": 1,
+        "tools": [
+          "NetSuite",
+          "mails"
+        ],
+        "sensitive_data": "yes",
+        "description": "Relancer automatiquement les factures impayées.",
+        "today": "Relances à la main."
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {
+          "destination": "client",
+          "data": "red",
+          "commitment": "commitment"
+        },
+        "exists": "no",
+        "hours_at_stake": 8,
+        "effort": "medium",
+        "maturity": "ready",
+        "quality_stake": true,
+        "level": "N2",
+        "need_decision": "go",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Valeur modérée, enjeu client."
+      },
+      "checkpoint": {
+        "answers": {
+          "destination": "client",
+          "review": "never",
+          "correction": "impossible",
+          "volume": "tens",
+          "data": "red",
+          "commitment": "commitment"
+        },
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "Journal d'exécution",
+        "owner": ""
+      },
+      "test": {
+        "start": "2026-09-06",
+        "end": "2026-11-15",
+        "business_criterion": "Aucune relance envoyée à tort",
+        "criteria_met": [
+          0,
+          1,
+          3
+        ],
+        "decision": "abandon",
+        "reason": "Une erreur grave : relance envoyée sur une facture déjà payée, après un ajustement. Une relance relue reste possible.",
+        "adjusted": true,
+        "recommend_checks": []
+      },
+      "targets": [
+        {
+          "people": 1,
+          "frequency": 40,
+          "period": "month",
+          "per_person": false,
+          "minutes_before": 6,
+          "minutes_after": 1,
+          "completion_rate": 0.7,
+          "confidence": "measured",
+          "expected_frequency": 50,
+          "expected_minutes_saved": 5,
+          "counter": null,
+          "name": "Facturation Bailleurs"
+        }
+      ],
+      "next_review": null,
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-08-18",
+          "status": "need",
+          "by": "Super champion",
+          "reason": "Repéré en permanence"
+        },
+        {
+          "date": "2026-09-06",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Catégorie D, signalé au comité"
+        },
+        {
+          "date": "2026-10-18",
+          "status": "testing",
+          "by": "Super champion",
+          "reason": "Ajuster : contrôle du statut de paiement ajouté"
+        },
+        {
+          "date": "2026-11-15",
+          "status": "abandoned",
+          "by": "Super champion",
+          "reason": "Erreur grave pendant le test"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-002",
+      "name": "Relance client avec un modèle de prompt",
+      "kind": "in_place",
+      "pole": "customer_service",
+      "champion": "Champion Service client",
+      "owner": "Champion Service client",
+      "created_on": "2026-07-22",
+      "status": "withdrawn",
+      "level": "N0",
+      "build_hours": 2,
+      "entry": {
+        "origin": "Un conseiller service client",
+        "frequency": 1,
+        "duration": 1,
+        "who": 1,
+        "tools": [
+          "mails"
+        ],
+        "sensitive_data": "yes",
+        "description": "Un modèle de prompt pour rédiger les relances client.",
+        "built_with": "prompt",
+        "users": 6,
+        "duration_with": 0,
+        "reusable": "oui"
+      },
+      "qualification": {
+        "risk": "yes",
+        "presumed": {},
+        "exists": null,
+        "hours_at_stake": 3,
+        "effort": null,
+        "maturity": null,
+        "quality_stake": false,
+        "level": "N0",
+        "need_decision": null,
+        "in_place_decision": "tracked_and_shared",
+        "reusable": "oui",
+        "reason": ""
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": ""
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": null,
+      "months_without_use": 0,
+      "interested": 0,
+      "history": [
+        {
+          "date": "2026-07-22",
+          "status": "reported",
+          "by": "Champion Service client",
+          "reason": ""
+        },
+        {
+          "date": "2026-08-05",
+          "status": "kept",
+          "by": "Super champion",
+          "reason": "N0 : compté sans test formel"
+        },
+        {
+          "date": "2026-08-19",
+          "status": "recommended",
+          "by": "Super champion",
+          "reason": ""
+        },
+        {
+          "date": "2026-11-04",
+          "status": "withdrawn",
+          "by": "Super champion",
+          "reason": "La fonction IA de HubSpot fait la même chose ; utilisateurs prévenus"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-010",
+      "name": "Lecture du calibre d'un disjoncteur sur photo",
+      "kind": "need",
+      "pole": "co_ownership",
+      "champion": "Champion Copropriété",
+      "owner": "Champion Copropriété",
+      "created_on": "2026-08-27",
+      "status": "merged",
+      "level": "N1",
+      "build_hours": 0,
+      "entry": {
+        "origin": "Un chargé d'études Copropriété",
+        "frequency": 2,
+        "duration": 1,
+        "who": 1,
+        "tools": [
+          "photos"
+        ],
+        "sensitive_data": "no",
+        "description": "Lire le calibre sur les photos de tableau envoyées par les syndics.",
+        "today": "Lecture à l'œil, souvent un appel."
+      },
+      "qualification": {
+        "risk": "no",
+        "presumed": {},
+        "exists": "yes",
+        "hours_at_stake": 3,
+        "effort": "low",
+        "maturity": "ready",
+        "quality_stake": false,
+        "level": "N1",
+        "need_decision": "merged",
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": "Doublon de CU-2026-005."
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": ""
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": null,
+      "months_without_use": 0,
+      "interested": 0,
+      "merged_into": "CU-2026-005",
+      "history": [
+        {
+          "date": "2026-08-27",
+          "status": "need",
+          "by": "Champion Copropriété",
+          "reason": ""
+        },
+        {
+          "date": "2026-09-03",
+          "status": "merged",
+          "by": "Super champion",
+          "reason": "Rattaché à CU-2026-005"
+        }
+      ]
+    },
+    {
+      "id": "CU-2026-014",
+      "name": "Remplir les BPU depuis la grille de prix",
+      "kind": "need",
+      "pole": "co_ownership",
+      "champion": "Champion Copropriété",
+      "owner": "Champion Copropriété",
+      "created_on": "2026-11-26",
+      "status": "need",
+      "level": null,
+      "build_hours": 0,
+      "entry": {
+        "origin": "Un chargé d'affaires Copropriété",
+        "frequency": 3,
+        "duration": 3,
+        "who": 1,
+        "tools": [
+          "Excel",
+          "PDF"
+        ],
+        "sensitive_data": "yes",
+        "description": "On recopie nos prix à la main dans chaque BPU reçu des syndics.",
+        "today": "Copier-coller depuis la grille."
+      },
+      "qualification": {
+        "risk": null,
+        "presumed": {},
+        "exists": null,
+        "hours_at_stake": null,
+        "effort": null,
+        "maturity": null,
+        "quality_stake": false,
+        "level": null,
+        "need_decision": null,
+        "in_place_decision": null,
+        "reusable": null,
+        "reason": ""
+      },
+      "checkpoint": {
+        "answers": {},
+        "override": null,
+        "override_reason": "",
+        "measures": [],
+        "points": [],
+        "measure_source": "",
+        "owner": ""
+      },
+      "test": {
+        "start": null,
+        "end": null,
+        "business_criterion": "",
+        "criteria_met": [],
+        "decision": null,
+        "reason": "",
+        "adjusted": false,
+        "recommend_checks": []
+      },
+      "targets": [],
+      "next_review": null,
+      "months_without_use": 0,
+      "interested": 0,
+      "possible_duplicate_of": "CU-2026-003",
+      "history": [
+        {
+          "date": "2026-11-26",
+          "status": "need",
+          "by": "Champion Copropriété",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "team_sizes": {
+    "Chargés d'affaires Tertiaire": 14,
+    "ADV / CSM Tertiaire": 8,
+    "Chargés d'études IRVE": 9,
+    "Exploitation": 6,
+    "Techniciens support": 12,
+    "Bureau d'études Tertiaire": 5,
+    "Facturation Bailleurs": 4
+  },
+  "provisional": {
+    "daily_rate": 420,
+    "programme_cost_per_month": 9000
+  }
+}
