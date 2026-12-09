@@ -206,6 +206,38 @@ async def test_a_case_goes_through_qualification_then_development(
     ]
 
 
+async def test_a_case_moves_without_a_reason(client: Client) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    moved = await client.http.post(f"{URL}/{code}/status", json={"status": "testing"})
+    assert moved.status_code == 200, moved.text
+    assert moved.json()["history"][-1]["reason"] == ""
+
+
+async def test_the_super_champion_edits_the_pole_the_sheet_and_the_notes(
+    client: Client,
+) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    entry = {
+        "description": "On recopie les prix des BPU.",
+        "sensitive_data": "yes",
+    }
+    patched = await client.http.patch(
+        f"{URL}/{code}",
+        json={
+            "pole": "support",
+            "entry": entry,
+            "checkpoint": {"notes": "Relu par Lucas"},
+        },
+    )
+    assert patched.status_code == 200, patched.text
+    body = patched.json()
+    assert body["pole"] == "support"
+    assert body["entry"]["description"] == "On recopie les prix des BPU."
+    assert body["checkpoint"]["notes"] == "Relu par Lucas"
+
+
 async def test_the_super_champion_qualifies_tests_and_keeps(client: Client) -> None:
     code = await a_case(client)
     client.signed_in_as(SUPER)
@@ -229,15 +261,6 @@ async def test_the_super_champion_qualifies_tests_and_keeps(client: Client) -> N
         "usage.update",
         "usage.create",
     ]
-
-
-async def test_a_status_change_without_a_reason_is_refused(client: Client) -> None:
-    code = await a_case(client)
-    client.signed_in_as(SUPER)
-    response = await client.http.post(
-        f"{URL}/{code}/status", json={"status": "kept", "reason": ""}
-    )
-    assert response.status_code == 422
 
 
 async def test_a_champion_declares_time_by_the_quarter(client: Client) -> None:

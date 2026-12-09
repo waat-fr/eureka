@@ -223,13 +223,11 @@ class UsageCase:
     ) -> UsageStatus:
         """Moves the case, and writes why. Hands back where it stood.
 
-        A status is the trace of a decision, so a move without a reason is
-        refused. A merge names the case it folds into, never itself, and adds
+        A reason is welcome but not asked for: the board moves a card as it is
+        dropped. A merge names the case it folds into, never itself, and adds
         one to that case's interest: one more team asked for the same thing.
         """
         reason = reason.strip()
-        if not reason:
-            raise ValidationError("A change of status says why.")
         if status is self.status:
             raise ConflictError(f"The case is already « {status.value} ».")
         if status is UsageStatus.MERGED:

@@ -69,8 +69,10 @@ class FileUsageCaseCommand:
 EDITABLE_FIELDS = (
     "name",
     "owner",
+    "pole",
     "level",
     "champion_id",
+    "entry",
     "qualification",
     "checkpoint",
     "test",
@@ -89,8 +91,10 @@ class UsageCasePatch:
     given: frozenset[str]
     name: str | None = None
     owner: str | None = None
+    pole: Pole | None = None
     level: Level | None = None
     champion_id: int | None = None
+    entry: dict[str, Any] | None = None
     qualification: dict[str, Any] | None = None
     checkpoint: dict[str, Any] | None = None
     test: dict[str, Any] | None = None

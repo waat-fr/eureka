@@ -149,7 +149,7 @@ cases. Nothing imports it but `src/main.py`. See `docs/mcp.md`.
 their own cases — those they are champion of or filed — and declares their own
 time on them; a manager reads every case, qualifies, moves, targets. A key
 reads every case (`usages:read`) and logs runs (`usages:write`) as its owner.
-Every status change carries a reason, a merge names the case it folds into and
+A status change may carry a reason but never waits for one, a merge names the case it folds into and
 adds one to its `interested`, and a code (`CU-YYYY-NNN`) is never reused. Runs
 are never audited; every other write is, on the case's own journal
 (`audit_log.usage_case_id`, `GET /usages/{code}/audit`).

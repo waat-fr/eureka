@@ -8,7 +8,6 @@ import type { UsageStatus } from "./usageStatus";
 
 export interface ChangeUsageStatusRequest {
   status: UsageStatus;
-  /** @minLength 1 */
-  reason: string;
+  reason?: string;
   merged_into?: string | null;
 }

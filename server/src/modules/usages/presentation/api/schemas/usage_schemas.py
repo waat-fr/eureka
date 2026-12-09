@@ -90,6 +90,7 @@ class Checkpoint(BaseModel):
     points: list[int] = Field(default_factory=list)
     measure_source: str = ""
     owner: str = ""
+    notes: str = ""
 
 
 class TestRun(BaseModel):
@@ -186,8 +187,10 @@ class UpdateUsageCaseRequest(BaseModel):
 
     name: str | None = Field(default=None, max_length=255)
     owner: str | None = Field(default=None, max_length=255)
+    pole: Pole | None = None
     level: Level | None = None
     champion_id: int | None = None
+    entry: EntrySheet | None = None
     qualification: Qualification | None = None
     checkpoint: Checkpoint | None = None
     test: TestRun | None = None
@@ -198,7 +201,7 @@ class UpdateUsageCaseRequest(BaseModel):
 
 class ChangeUsageStatusRequest(BaseModel):
     status: UsageStatus
-    reason: str = Field(min_length=1)
+    reason: str = ""
     #: The code of the case a merge folds into. Required for « merged » only.
     merged_into: str | None = None
 

@@ -93,13 +93,14 @@ def to_patch(payload: schemas.UpdateUsageCaseRequest) -> UsageCasePatch:
     given = frozenset(payload.model_fields_set)
     sheets = {
         name: getattr(payload, name).model_dump(mode="json")
-        for name in ("qualification", "checkpoint", "test")
+        for name in ("entry", "qualification", "checkpoint", "test")
         if getattr(payload, name) is not None
     }
     return UsageCasePatch(
         given=given,
         name=payload.name,
         owner=payload.owner,
+        pole=payload.pole,
         level=payload.level,
         champion_id=payload.champion_id,
         next_review=payload.next_review,

@@ -26,7 +26,7 @@ from src.shared.exceptions.domain_exceptions import ValidationError
 from src.shared.utils import clock
 
 #: The sheets: a line says they moved, never what they held.
-SHEETS = ("qualification", "checkpoint", "test")
+SHEETS = ("entry", "qualification", "checkpoint", "test")
 
 
 class UpdateUsageCaseUseCase:
@@ -89,6 +89,10 @@ class UpdateUsageCaseUseCase:
             case.champion_id = patch.champion_id
         elif name in SHEETS:
             setattr(case, name, dict(getattr(patch, name) or {}))
+        elif name == "pole":
+            if patch.pole is None:
+                raise ValidationError("A case always belongs to a pole.")
+            case.pole = patch.pole
         elif name in ("name", "owner"):
             setattr(case, name, getattr(patch, name) or "")
         else:

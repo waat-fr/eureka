@@ -5,7 +5,9 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Checkpoint } from "./checkpoint";
+import type { EntrySheet } from "./entrySheet";
 import type { Level } from "./level";
+import type { Pole } from "./pole";
 import type { Qualification } from "./qualification";
 import type { TestRun } from "./testRun";
 
@@ -15,8 +17,10 @@ import type { TestRun } from "./testRun";
 export interface UpdateUsageCaseRequest {
   name?: string | null;
   owner?: string | null;
+  pole?: Pole | null;
   level?: Level | null;
   champion_id?: number | null;
+  entry?: EntrySheet | null;
   qualification?: Qualification | null;
   checkpoint?: Checkpoint | null;
   test?: TestRun | null;
