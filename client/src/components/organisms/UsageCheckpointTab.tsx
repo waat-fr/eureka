@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usageActions } from "@/lib/use-usages";
 import { API_SOURCE, isApiSource } from "@/lib/usages/connection";
+import { gridCategory } from "@/lib/usages/category";
 import { CHOICE } from "@/lib/usages/field";
 import { MEASURE_SOURCES } from "@/lib/usages/measures";
 import {
@@ -29,6 +30,8 @@ const RISKS = Object.keys(CATEGORIES) as SecurityCategory[];
  */
 export function UsageCheckpointTab({ usage, editable }: UsageCheckpointTabProps) {
   const cp = usage.checkpoint;
+  const fromGrid = gridCategory(cp.answers);
+  const shown = cp.override ?? fromGrid;
   const edit = (fields: Partial<Checkpoint>) =>
     usageActions.edit(usage.id, (one) => Object.assign(one.checkpoint, fields));
 
@@ -82,14 +85,19 @@ export function UsageCheckpointTab({ usage, editable }: UsageCheckpointTabProps)
                 key={category}
                 type="button"
                 role="radio"
-                aria-checked={cp.override === category}
+                aria-checked={shown === category}
                 disabled={!editable}
                 title={CATEGORIES[category]}
                 onClick={() =>
-                  edit({ override: cp.override === category ? null : category })
+                  edit({
+                    override:
+                      category === fromGrid || category === cp.override
+                        ? null
+                        : category,
+                  })
                 }
                 className={`w-9 cursor-pointer rounded-md border py-1 text-sm font-semibold disabled:cursor-default ${
-                  cp.override === category
+                  shown === category
                     ? "border-[#2533EC] bg-[#EEEFFD] text-[#2533EC]"
                     : "border-slate-300 text-slate-600 hover:border-slate-500"
                 }`}
@@ -99,9 +107,12 @@ export function UsageCheckpointTab({ usage, editable }: UsageCheckpointTabProps)
             ))}
           </div>
           <p className="text-xs text-slate-500">
+            {shown && `${shown} : ${CATEGORIES[shown]}. `}
             {cp.override
-              ? `${cp.override} : ${CATEGORIES[cp.override]}`
-              : "A relu à chaque fois … D sans filet"}
+              ? `Corrigée à la main${fromGrid ? `, la grille donne ${fromGrid}` : ""}.`
+              : fromGrid
+                ? "Donnée par la grille S1.1, dans « Qualification »."
+                : "La grille S1.1 se remplit dans « Qualification »."}
           </p>
         </div>
       </SheetRow>

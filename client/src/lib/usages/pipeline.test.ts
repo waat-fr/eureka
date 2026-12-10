@@ -12,8 +12,6 @@ import {
 
 const base = DEMO_CASES[0];
 const blank: Qualification = {
-  risk: null,
-  presumed: {},
   exists: null,
   hoursAtStake: null,
   effort: null,

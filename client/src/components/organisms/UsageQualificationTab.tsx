@@ -2,6 +2,7 @@
 
 import { SheetRow } from "@/components/atoms/SheetRow";
 import { SheetSectionTitle } from "@/components/atoms/SheetSectionTitle";
+import { SecurityGrid } from "@/components/molecules/SecurityGrid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -27,37 +28,6 @@ interface UsageQualificationTabProps {
   editable: boolean;
 }
 
-const PRESUMED = [
-  {
-    key: "destination",
-    label: "Où va le résultat ?",
-    options: [
-      ["user", "reste chez l'utilisateur"],
-      ["internal", "utilisé en interne"],
-      ["system", "écrit dans un système de référence"],
-      ["client", "envoyé à un client ou un tiers"],
-    ],
-  },
-  {
-    key: "data",
-    label: "Quelles données ?",
-    options: [
-      ["green", "vert"],
-      ["orange", "orange"],
-      ["red", "rouge"],
-    ],
-  },
-  {
-    key: "commitment",
-    label: "Engagement ou personne ?",
-    options: [
-      ["none", "non"],
-      ["commitment", "un prix, un montant, un délai"],
-      ["person", "une appréciation sur une personne"],
-    ],
-  },
-] as const;
-
 const NEED_DECISIONS = [
   ["go", "On y va"],
   ["waiting", "En attente"],
@@ -72,8 +42,8 @@ const IN_PLACE_DECISIONS = [
 ] as const;
 
 /**
- * Qualifying a case (U1.2): light for a case already in place, six steps for
- * a need. Reserved to the super champion; a champion reads the outcome.
+ * Qualifying a case (U1.2): the securing grid (S1.1) first, then a light
+ * reading for a case already in place, five steps for a need. Reserved to the super champion; a champion reads the outcome.
  */
 export function UsageQualificationTab({ usage, editable }: UsageQualificationTabProps) {
   const q = usage.qualification;
@@ -129,22 +99,20 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
           </p>
         </div>
         <section>
-          <SheetSectionTitle>Quatre étapes</SheetSectionTitle>
-          <SheetRow title="1. Porte risque">
-            <select
-              className={CHOICE}
-              disabled={!editable}
-              value={q.risk ?? ""}
-              onChange={(event) =>
-                edit({ risk: (event.target.value || null) as Qualification["risk"] })
-              }
-            >
-              <option value="">Choisir</option>
-              <option value="no">Non</option>
-              <option value="yes">Oui : revue S1 avant toute diffusion</option>
-            </select>
-          </SheetRow>
-          <SheetRow title="2. Gain estimé">
+          <SheetSectionTitle>Sécurité (grille S1.1)</SheetSectionTitle>
+          <SecurityGrid
+            answers={usage.checkpoint.answers}
+            editable={editable}
+            onChange={(answers) =>
+              usageActions.edit(usage.id, (one) =>
+                Object.assign(one.checkpoint.answers, answers),
+              )
+            }
+          />
+        </section>
+        <section>
+          <SheetSectionTitle>Trois étapes</SheetSectionTitle>
+          <SheetRow title="1. Gain estimé">
             <span className="flex items-center gap-2 text-sm">
               <Input
                 type="number"
@@ -161,7 +129,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
               h/mois, déclaré et décoté
             </span>
           </SheetRow>
-          <SheetRow title="3. Réutilisable ailleurs">
+          <SheetRow title="2. Réutilisable ailleurs">
             <select
               className={CHOICE}
               disabled={!editable}
@@ -174,7 +142,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
               ))}
             </select>
           </SheetRow>
-          <SheetRow title="4. Décision">
+          <SheetRow title="3. Décision">
             <select
               className={CHOICE}
               disabled={!editable}
@@ -214,40 +182,20 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
     <div className="flex flex-col gap-4">
       {lock}
       <section>
-        <SheetSectionTitle>Six étapes</SheetSectionTitle>
-        <SheetRow title="1. Porte risque">
-          <div className="flex flex-col gap-1.5">
-            {PRESUMED.map(({ key, label, options }) => (
-              <label
-                key={key}
-                className="flex items-center justify-between gap-2 text-sm text-slate-600"
-              >
-                {label}
-                <select
-                  className={CHOICE}
-                  disabled={!editable}
-                  value={q.presumed[key] ?? ""}
-                  onChange={(event) =>
-                    edit({
-                      presumed: {
-                        ...q.presumed,
-                        [key]: event.target.value || undefined,
-                      },
-                    })
-                  }
-                >
-                  <option value="">Choisir</option>
-                  {options.map(([option, text]) => (
-                    <option key={option} value={option}>
-                      {text}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-          </div>
-        </SheetRow>
-        <SheetRow title={"2. Existe-t-il déjà ?"}>
+        <SheetSectionTitle>Sécurité (grille S1.1)</SheetSectionTitle>
+        <SecurityGrid
+          answers={usage.checkpoint.answers}
+          editable={editable}
+          onChange={(answers) =>
+            usageActions.edit(usage.id, (one) =>
+              Object.assign(one.checkpoint.answers, answers),
+            )
+          }
+        />
+      </section>
+      <section>
+        <SheetSectionTitle>Cinq étapes</SheetSectionTitle>
+        <SheetRow title={"1. Existe-t-il déjà ?"}>
           <select
             className={CHOICE}
             disabled={!editable}
@@ -261,7 +209,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
             <option value="yes">Oui : orienter vers l&apos;existant</option>
           </select>
         </SheetRow>
-        <SheetRow title="3. Valeur">
+        <SheetRow title="2. Valeur">
           <span className="flex items-center gap-2 text-sm text-slate-600">
             <Input
               type="number"
@@ -280,7 +228,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
             {value && <span className="text-slate-500">· {VALUE_CLASSES[value]}</span>}
           </span>
         </SheetRow>
-        <SheetRow title="4. Effort">
+        <SheetRow title="3. Effort">
           <select
             className={CHOICE}
             disabled={!editable}
@@ -295,7 +243,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
             <option value="high">Fort (développement)</option>
           </select>
         </SheetRow>
-        <SheetRow title="5. Maturité">
+        <SheetRow title="4. Maturité">
           <select
             className={CHOICE}
             disabled={!editable}
@@ -324,7 +272,7 @@ export function UsageQualificationTab({ usage, editable }: UsageQualificationTab
             Peut monter d&apos;un cran
           </label>
         </SheetRow>
-        <SheetRow title="6. Décision">
+        <SheetRow title="5. Décision">
           <div className="flex flex-wrap gap-2">
             <select
               className={CHOICE}

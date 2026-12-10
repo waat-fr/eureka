@@ -36,13 +36,19 @@ export type UsageKind = "need" | "in_place";
 export type Role = "champion" | "super_champion";
 
 /** The six questions of the securing matrix, answered at the checkpoint. */
+/** The securing grid (S1.1 v1): two gates, then four questions. */
 export interface SecurityAnswers {
-  destination?: "user" | "internal" | "system" | "client";
+  /** Gate: are the data allowed in the tool the case runs in? */
+  dataAllowed?: "yes" | "no";
+  /** Gate: does it judge or sort a person? */
+  person?: "yes" | "no";
+  /** From the least exposed to the most: a commitment binds WAAT (price, amount, deadline). */
+  destination?: "user" | "team" | "system" | "client" | "commitment";
+  /** Does a person read each result before it has an effect? */
   review?: "always" | "sample" | "never";
-  correction?: "easy" | "effort" | "impossible";
-  volume?: "one" | "tens" | "hundreds";
-  data?: "green" | "orange" | "red";
-  commitment?: "none" | "commitment" | "person";
+  volume?: "few" | "many";
+  /** Reads outside content (mail, client documents, the web) and may write or send. */
+  externalContent?: "yes" | "no";
 }
 
 export interface Target {
@@ -84,8 +90,6 @@ export type NeedDecision = "go" | "waiting" | "no" | "merged";
 export type InPlaceDecision = "adoption_only" | "tracked" | "tracked_and_shared";
 
 export interface Qualification {
-  risk: "yes" | "no" | null;
-  presumed: Pick<SecurityAnswers, "destination" | "data" | "commitment">;
   exists: "yes" | "no" | null;
   hoursAtStake: number | null;
   effort: Effort | null;
