@@ -29,8 +29,6 @@
         "reusable": "oui"
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {},
         "exists": null,
         "hours_at_stake": 15,
         "effort": null,
@@ -44,12 +42,12 @@
       },
       "checkpoint": {
         "answers": {
-          "destination": "client",
+          "data_allowed": "yes",
+          "person": "no",
+          "destination": "commitment",
           "review": "always",
-          "correction": "easy",
-          "volume": "one",
-          "data": "orange",
-          "commitment": "commitment"
+          "volume": "few",
+          "external_content": null
         },
         "override": null,
         "override_reason": "",
@@ -182,8 +180,6 @@
         "reusable": "avec adaptation"
       },
       "qualification": {
-        "risk": "no",
-        "presumed": {},
         "exists": null,
         "hours_at_stake": 6,
         "effort": null,
@@ -197,12 +193,12 @@
       },
       "checkpoint": {
         "answers": {
-          "destination": "internal",
+          "data_allowed": "yes",
+          "person": "no",
+          "destination": "team",
           "review": "always",
-          "correction": "easy",
-          "volume": "one",
-          "data": "green",
-          "commitment": "none"
+          "volume": "few",
+          "external_content": null
         },
         "override": null,
         "override_reason": "",
@@ -306,8 +302,6 @@
         "reusable": "non"
       },
       "qualification": {
-        "risk": "no",
-        "presumed": {},
         "exists": null,
         "hours_at_stake": 9,
         "effort": null,
@@ -321,12 +315,12 @@
       },
       "checkpoint": {
         "answers": {
-          "destination": "internal",
+          "data_allowed": "yes",
+          "person": "no",
+          "destination": "team",
           "review": "never",
-          "correction": "easy",
-          "volume": "one",
-          "data": "green",
-          "commitment": "none"
+          "volume": "few",
+          "external_content": null
         },
         "override": null,
         "override_reason": "",
@@ -431,12 +425,6 @@
         "today": "Relevé manuel dans un tableau Excel."
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {
-          "destination": "internal",
-          "data": "orange",
-          "commitment": "commitment"
-        },
         "exists": "no",
         "hours_at_stake": 12,
         "effort": "medium",
@@ -450,12 +438,12 @@
       },
       "checkpoint": {
         "answers": {
-          "destination": "internal",
+          "data_allowed": "yes",
+          "person": "no",
+          "destination": "commitment",
           "review": "always",
-          "correction": "easy",
-          "volume": "tens",
-          "data": "orange",
-          "commitment": "commitment"
+          "volume": "many",
+          "external_content": null
         },
         "override": null,
         "override_reason": "",
@@ -549,12 +537,6 @@
         "today": "Plans faits à la main puis déposés un par un."
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {
-          "destination": "system",
-          "data": "orange",
-          "commitment": "none"
-        },
         "exists": "no",
         "hours_at_stake": 14,
         "effort": "medium",
@@ -568,12 +550,12 @@
       },
       "checkpoint": {
         "answers": {
+          "data_allowed": "yes",
+          "person": "no",
           "destination": "system",
           "review": "always",
-          "correction": "effort",
-          "volume": "tens",
-          "data": "orange",
-          "commitment": "none"
+          "volume": "many",
+          "external_content": null
         },
         "override": null,
         "override_reason": "",
@@ -673,8 +655,6 @@
         "reusable": "avec adaptation"
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {},
         "exists": null,
         "hours_at_stake": null,
         "effort": null,
@@ -687,7 +667,14 @@
         "reason": ""
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": null,
+          "person": null,
+          "destination": null,
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],
@@ -743,12 +730,6 @@
         "today": "Correction fiche par fiche."
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {
-          "destination": "system",
-          "data": "red",
-          "commitment": "none"
-        },
         "exists": "no",
         "hours_at_stake": 22,
         "effort": "medium",
@@ -761,7 +742,14 @@
         "reason": "Données contact pas fiables ; pas d'environnement de test HubSpot."
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": "no",
+          "person": "no",
+          "destination": "system",
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],
@@ -823,12 +811,6 @@
         "today": "Tri manuel de la file Zendesk."
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {
-          "destination": "client",
-          "data": "orange",
-          "commitment": "none"
-        },
         "exists": "no",
         "hours_at_stake": 60,
         "effort": "high",
@@ -841,7 +823,14 @@
         "reason": "Valeur forte, effort fort : dossier N3 pour le comité de juin."
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": "yes",
+          "person": "no",
+          "destination": "client",
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],
@@ -903,12 +892,6 @@
         "today": "Double saisie."
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {
-          "destination": "system",
-          "data": "orange",
-          "commitment": "none"
-        },
         "exists": "no",
         "hours_at_stake": 45,
         "effort": "high",
@@ -921,7 +904,14 @@
         "reason": "Dossier N3 accepté par le comité du 04/03."
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": "yes",
+          "person": "no",
+          "destination": "system",
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],
@@ -989,12 +979,6 @@
         "today": "Relances à la main."
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {
-          "destination": "client",
-          "data": "red",
-          "commitment": "commitment"
-        },
         "exists": "no",
         "hours_at_stake": 8,
         "effort": "medium",
@@ -1008,12 +992,12 @@
       },
       "checkpoint": {
         "answers": {
-          "destination": "client",
+          "data_allowed": "no",
+          "person": "no",
+          "destination": "commitment",
           "review": "never",
-          "correction": "impossible",
-          "volume": "tens",
-          "data": "red",
-          "commitment": "commitment"
+          "volume": "many",
+          "external_content": null
         },
         "override": null,
         "override_reason": "",
@@ -1109,8 +1093,6 @@
         "reusable": "oui"
       },
       "qualification": {
-        "risk": "yes",
-        "presumed": {},
         "exists": null,
         "hours_at_stake": 3,
         "effort": null,
@@ -1123,7 +1105,14 @@
         "reason": ""
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": null,
+          "person": null,
+          "destination": null,
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],
@@ -1196,8 +1185,6 @@
         "today": "Lecture à l'œil, souvent un appel."
       },
       "qualification": {
-        "risk": "no",
-        "presumed": {},
         "exists": "yes",
         "hours_at_stake": 3,
         "effort": "low",
@@ -1210,7 +1197,14 @@
         "reason": "Doublon de CU-2026-005."
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": null,
+          "person": null,
+          "destination": null,
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],
@@ -1273,8 +1267,6 @@
         "today": "Copier-coller depuis la grille."
       },
       "qualification": {
-        "risk": null,
-        "presumed": {},
         "exists": null,
         "hours_at_stake": null,
         "effort": null,
@@ -1287,7 +1279,14 @@
         "reason": ""
       },
       "checkpoint": {
-        "answers": {},
+        "answers": {
+          "data_allowed": null,
+          "person": null,
+          "destination": null,
+          "review": null,
+          "volume": null,
+          "external_content": null
+        },
         "override": null,
         "override_reason": "",
         "measures": [],

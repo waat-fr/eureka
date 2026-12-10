@@ -4,21 +4,24 @@
  * Eureka API
  * OpenAPI spec version: 0.1.0
  */
-import type { SecurityAnswersCommitment } from "./securityAnswersCommitment";
-import type { SecurityAnswersCorrection } from "./securityAnswersCorrection";
-import type { SecurityAnswersData } from "./securityAnswersData";
+import type { SecurityAnswersDataAllowed } from "./securityAnswersDataAllowed";
 import type { SecurityAnswersDestination } from "./securityAnswersDestination";
+import type { SecurityAnswersExternalContent } from "./securityAnswersExternalContent";
+import type { SecurityAnswersPerson } from "./securityAnswersPerson";
 import type { SecurityAnswersReview } from "./securityAnswersReview";
 import type { SecurityAnswersVolume } from "./securityAnswersVolume";
 
 /**
- * The six questions of the securing matrix, answered at the checkpoint.
+ * The securing grid (S1.1 v1): two gates, then four questions.
+ *
+ * Each answer is listed from the least exposed to the most; the category is
+ * read from them on the screens, the most exposed situation winning.
  */
 export interface SecurityAnswers {
+  data_allowed?: SecurityAnswersDataAllowed;
+  person?: SecurityAnswersPerson;
   destination?: SecurityAnswersDestination;
   review?: SecurityAnswersReview;
-  correction?: SecurityAnswersCorrection;
   volume?: SecurityAnswersVolume;
-  data?: SecurityAnswersData;
-  commitment?: SecurityAnswersCommitment;
+  external_content?: SecurityAnswersExternalContent;
 }

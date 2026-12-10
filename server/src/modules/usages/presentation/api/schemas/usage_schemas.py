@@ -27,22 +27,23 @@ YesNo = Literal["yes", "no"]
 
 
 class SecurityAnswers(BaseModel):
-    """The six questions of the securing matrix, answered at the checkpoint."""
+    """The securing grid (S1.1 v1): two gates, then four questions.
 
-    destination: Literal["user", "internal", "system", "client"] | None = None
+    Each answer is listed from the least exposed to the most; the category is
+    read from them on the screens, the most exposed situation winning.
+    """
+
+    #: Gate: are the data allowed in the tool the case runs in?
+    data_allowed: YesNo | None = None
+    #: Gate: does it judge or sort a person?
+    person: YesNo | None = None
+    #: A commitment binds WAAT to a client: a price, an amount, a deadline.
+    destination: Literal["user", "team", "system", "client", "commitment"] | None = None
     review: Literal["always", "sample", "never"] | None = None
-    correction: Literal["easy", "effort", "impossible"] | None = None
-    volume: Literal["one", "tens", "hundreds"] | None = None
-    data: Literal["green", "orange", "red"] | None = None
-    commitment: Literal["none", "commitment", "person"] | None = None
-
-
-class PresumedAnswers(BaseModel):
-    """The three questions the qualification asks ahead of the checkpoint."""
-
-    destination: Literal["user", "internal", "system", "client"] | None = None
-    data: Literal["green", "orange", "red"] | None = None
-    commitment: Literal["none", "commitment", "person"] | None = None
+    volume: Literal["few", "many"] | None = None
+    #: Does it read content from outside (mail, client documents, the web)
+    #: and may it write or send?
+    external_content: YesNo | None = None
 
 
 class EntrySheet(BaseModel):
@@ -66,8 +67,6 @@ class EntrySheet(BaseModel):
 
 
 class Qualification(BaseModel):
-    risk: YesNo | None = None
-    presumed: PresumedAnswers = Field(default_factory=PresumedAnswers)
     exists: YesNo | None = None
     hours_at_stake: float | None = None
     effort: Literal["low", "medium", "high"] | None = None
