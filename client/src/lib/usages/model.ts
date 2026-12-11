@@ -10,6 +10,8 @@
 export type UsageStatus =
   | "need"
   | "reported"
+  | "qualifying"
+  | "in_development"
   | "testing"
   | "kept"
   | "recommended"
@@ -34,13 +36,19 @@ export type UsageKind = "need" | "in_place";
 export type Role = "champion" | "super_champion";
 
 /** The six questions of the securing matrix, answered at the checkpoint. */
+/** The securing grid (S1.1 v1): two gates, then four questions. */
 export interface SecurityAnswers {
-  destination?: "user" | "internal" | "system" | "client";
+  /** Gate: are the data allowed in the tool the case runs in? */
+  dataAllowed?: "yes" | "no";
+  /** Gate: does it judge or sort a person? */
+  person?: "yes" | "no";
+  /** From the least exposed to the most: a commitment binds WAAT (price, amount, deadline). */
+  destination?: "user" | "team" | "system" | "client" | "commitment";
+  /** Does a person read each result before it has an effect? */
   review?: "always" | "sample" | "never";
-  correction?: "easy" | "effort" | "impossible";
-  volume?: "one" | "tens" | "hundreds";
-  data?: "green" | "orange" | "red";
-  commitment?: "none" | "commitment" | "person";
+  volume?: "few" | "many";
+  /** Reads outside content (mail, client documents, the web) and may write or send. */
+  externalContent?: "yes" | "no";
 }
 
 export interface Target {
@@ -82,8 +90,6 @@ export type NeedDecision = "go" | "waiting" | "no" | "merged";
 export type InPlaceDecision = "adoption_only" | "tracked" | "tracked_and_shared";
 
 export interface Qualification {
-  risk: "yes" | "no" | null;
-  presumed: Pick<SecurityAnswers, "destination" | "data" | "commitment">;
   exists: "yes" | "no" | null;
   hoursAtStake: number | null;
   effort: Effort | null;
@@ -104,6 +110,7 @@ export interface Checkpoint {
   points: number[];
   measureSource: string;
   owner: string;
+  notes: string;
 }
 
 export type TestDecision = "keep" | "recommend" | "adjust" | "abandon";
@@ -167,7 +174,9 @@ export const EXIT_STATUSES: readonly UsageStatus[] = [
 /** Every status, in the order a case travels them. */
 export const STATUSES: Record<UsageStatus, { label: string; dot: string }> = {
   need: { label: "Besoin", dot: "bg-slate-400" },
-  reported: { label: "Signalé", dot: "bg-[#6265EE]" },
+  reported: { label: "Signalé", dot: "bg-slate-400" },
+  qualifying: { label: "En qualification", dot: "bg-[#6265EE]" },
+  in_development: { label: "En développement", dot: "bg-[#2533EC]" },
   testing: { label: "En test", dot: "bg-amber-500" },
   kept: { label: "Gardé", dot: "bg-[#2BE9A3]" },
   recommended: { label: "Recommandé", dot: "bg-emerald-600" },
@@ -190,14 +199,12 @@ export const poleOf = (value: Pole) => POLES.find((pole) => pole.value === value
 
 export const LEVELS: readonly Level[] = ["N0", "N1", "N2", "N3"];
 
-export const LEVEL_TEST: Record<
-  Level,
-  { label: string; days: [number, number] | null }
-> = {
-  N0: { label: "pas de test formel", days: null },
-  N1: { label: "4 à 6 semaines", days: [28, 42] },
-  N2: { label: "6 à 8 semaines", days: [42, 56] },
-  N3: { label: "fixée par le comité", days: null },
+/** What is built, said in words: the codes N0 to N3 stay in the data alone. */
+export const LEVEL_NAMES: Record<Level, string> = {
+  N0: "Usage perso",
+  N1: "Usage partagé",
+  N2: "Petit outil",
+  N3: "Projet dev",
 };
 
 export const CATEGORIES: Record<SecurityCategory, string> = {

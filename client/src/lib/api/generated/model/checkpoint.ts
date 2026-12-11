@@ -15,4 +15,5 @@ export interface Checkpoint {
   points?: number[];
   measure_source?: string;
   owner?: string;
+  notes?: string;
 }

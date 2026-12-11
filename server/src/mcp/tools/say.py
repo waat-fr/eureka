@@ -22,6 +22,8 @@ E = TypeVar("E", bound=StrEnum)
 STATUSES = {
     UsageStatus.NEED: "besoin",
     UsageStatus.REPORTED: "signalé",
+    UsageStatus.QUALIFYING: "en qualification",
+    UsageStatus.IN_DEVELOPMENT: "en développement",
     UsageStatus.TESTING: "en test",
     UsageStatus.KEPT: "gardé",
     UsageStatus.RECOMMENDED: "recommandé",

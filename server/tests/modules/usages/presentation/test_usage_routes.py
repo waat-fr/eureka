@@ -149,12 +149,12 @@ async def test_a_champion_files_a_sheet_and_reads_it_whole(client: Client) -> No
     assert body["champion"]["display_name"] == "Champion Tertiaire"
     assert body["qualification"]["quality_stake"] is False
     assert body["checkpoint"]["answers"] == {
+        "data_allowed": None,
+        "person": None,
         "destination": None,
         "review": None,
-        "correction": None,
         "volume": None,
-        "data": None,
-        "commitment": None,
+        "external_content": None,
     }
     assert body["executions_by_month"] == {}
     assert body["time_spent_hours"] == 0
@@ -189,6 +189,84 @@ async def test_a_champion_does_not_qualify(client: Client) -> None:
     assert response.status_code == 403
 
 
+async def test_a_case_goes_through_qualification_then_development(
+    client: Client,
+) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    for status in ("qualifying", "in_development"):
+        moved = await client.http.post(
+            f"{URL}/{code}/status", json={"status": status, "reason": "Au point"}
+        )
+        assert moved.status_code == 200, moved.text
+    assert [line["status"] for line in moved.json()["history"]] == [
+        "need",
+        "qualifying",
+        "in_development",
+    ]
+
+
+async def test_the_securing_grid_is_answered_as_s1_1_v1_asks_it(
+    client: Client,
+) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    answers = {
+        "data_allowed": "yes",
+        "person": "no",
+        "destination": "commitment",
+        "review": "always",
+        "volume": "many",
+        "external_content": "no",
+    }
+    patched = await client.http.patch(
+        f"{URL}/{code}", json={"checkpoint": {"answers": answers}}
+    )
+    assert patched.status_code == 200, patched.text
+    assert patched.json()["checkpoint"]["answers"] == answers
+
+
+async def test_an_answer_of_the_old_grid_is_refused(client: Client) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    refused = await client.http.patch(
+        f"{URL}/{code}", json={"checkpoint": {"answers": {"volume": "tens"}}}
+    )
+    assert refused.status_code == 422
+
+
+async def test_a_case_moves_without_a_reason(client: Client) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    moved = await client.http.post(f"{URL}/{code}/status", json={"status": "testing"})
+    assert moved.status_code == 200, moved.text
+    assert moved.json()["history"][-1]["reason"] == ""
+
+
+async def test_the_super_champion_edits_the_pole_the_sheet_and_the_notes(
+    client: Client,
+) -> None:
+    code = await a_case(client)
+    client.signed_in_as(SUPER)
+    entry = {
+        "description": "On recopie les prix des BPU.",
+        "sensitive_data": "yes",
+    }
+    patched = await client.http.patch(
+        f"{URL}/{code}",
+        json={
+            "pole": "support",
+            "entry": entry,
+            "checkpoint": {"notes": "Relu par Lucas"},
+        },
+    )
+    assert patched.status_code == 200, patched.text
+    body = patched.json()
+    assert body["pole"] == "support"
+    assert body["entry"]["description"] == "On recopie les prix des BPU."
+    assert body["checkpoint"]["notes"] == "Relu par Lucas"
+
+
 async def test_the_super_champion_qualifies_tests_and_keeps(client: Client) -> None:
     code = await a_case(client)
     client.signed_in_as(SUPER)
@@ -212,15 +290,6 @@ async def test_the_super_champion_qualifies_tests_and_keeps(client: Client) -> N
         "usage.update",
         "usage.create",
     ]
-
-
-async def test_a_status_change_without_a_reason_is_refused(client: Client) -> None:
-    code = await a_case(client)
-    client.signed_in_as(SUPER)
-    response = await client.http.post(
-        f"{URL}/{code}/status", json={"status": "kept", "reason": ""}
-    )
-    assert response.status_code == 422
 
 
 async def test_a_champion_declares_time_by_the_quarter(client: Client) -> None:

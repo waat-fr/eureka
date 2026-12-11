@@ -1,32 +1,29 @@
 import { describe, expect, it } from "vitest";
 
 import { DEMO_CASES } from "@/lib/usages/demo-cases";
-import { EXIT, moveStep } from "@/lib/usages/moves";
+import { goesOn } from "@/lib/usages/moves";
 
-const byId = (id: string) => DEMO_CASES.find((one) => one.id === id)!;
+const aCase = () => DEMO_CASES[0];
 
-describe("moveStep", () => {
-  it("asks for the end-of-test decision when a card leaves « En test »", () => {
-    expect(moveStep(byId("CU-2027-008"), "kept")).toEqual({ kind: "end_test" });
+describe("goesOn", () => {
+  it("goes on with a need qualification says to go with", () => {
+    const one = aCase();
+    expect(goesOn({ ...one.qualification, needDecision: "go" })).toBe(true);
   });
 
-  it("holds a test back until the checkpoint is answered", () => {
-    expect(moveStep(byId("CU-2027-012"), "testing")).toMatchObject({
-      kind: "launch_test",
-      ready: false,
-    });
+  it("goes on with a case in place qualification keeps tracking", () => {
+    const one = aCase();
+    expect(goesOn({ ...one.qualification, inPlaceDecision: "tracked" })).toBe(true);
   });
 
-  it("never tests a N0, which is kept straight away", () => {
-    expect(moveStep(byId("CU-2027-011"), "testing").kind).toBe("refused");
-    expect(moveStep(byId("CU-2027-011"), "kept")).toEqual({ kind: "reason" });
-  });
-
-  it("asks for the four conditions of diffusion to recommend a kept case", () => {
-    expect(moveStep(byId("CU-2027-005"), "recommended")).toEqual({ kind: "recommend" });
-  });
-
-  it("asks which way out when a card is dropped on the exits", () => {
-    expect(moveStep(byId("CU-2027-014"), EXIT)).toEqual({ kind: "exit" });
+  it("stops at a need left waiting", () => {
+    const one = aCase();
+    expect(
+      goesOn({
+        ...one.qualification,
+        needDecision: "waiting",
+        inPlaceDecision: null,
+      }),
+    ).toBe(false);
   });
 });

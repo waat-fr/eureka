@@ -1,69 +1,27 @@
-import { isComplete } from "@/lib/usages/category";
-import type { UsageCase, UsageStatus } from "@/lib/usages/model";
+import type { Qualification, UsageStatus } from "@/lib/usages/model";
 
 /**
- * What dragging a card to a column asks for before the case may move.
- *
- * A status is the trace of a decision, so the board never moves a card on its
- * own: it opens the step the decision is taken in, and the case moves when
- * that step is done.
+ * Where a dropped card goes. A card moves as it is dropped, with no reason
+ * asked and no step to fill first: the board follows the work rather than
+ * guard it. Only the exits ask which way out, since three statuses share them.
  */
-export type MoveStep =
-  | { kind: "launch_test"; ready: boolean; missing: string | null }
-  | { kind: "end_test" }
-  | { kind: "recommend" }
-  | { kind: "exit" }
-  | { kind: "reason" }
-  | { kind: "refused"; why: string };
-
 export const EXIT = "exit";
+
 export type MoveTarget = UsageStatus | typeof EXIT;
 
-export function moveStep(one: UsageCase, to: MoveTarget): MoveStep {
-  const level = one.level ?? one.qualification.level;
+/** The statuses a case holds before its test. */
+export const BEFORE_TEST: readonly UsageStatus[] = [
+  "need",
+  "reported",
+  "qualifying",
+  "in_development",
+];
 
-  if (to === EXIT) return { kind: "exit" };
+/** Whether qualification ended on going on with the case. */
+export const goesOn = (q: Qualification) =>
+  q.needDecision === "go" ||
+  q.inPlaceDecision === "tracked" ||
+  q.inPlaceDecision === "tracked_and_shared";
 
-  if (one.status === "testing" && ["kept", "recommended", "abandoned"].includes(to))
-    return { kind: "end_test" };
-
-  if (to === "testing") {
-    if (level === "N0")
-      return {
-        kind: "refused",
-        why: "Un N0 n'a pas de test formel : il passe directement en « Gardé ».",
-      };
-    if (level === "N3")
-      return {
-        kind: "refused",
-        why: "Un N3 passe par le comité IA, puis chez Engineering : il ne se teste pas ici.",
-      };
-    if (!level)
-      return {
-        kind: "launch_test",
-        ready: false,
-        missing: "Fixer le niveau dans la qualification.",
-      };
-    if (!isComplete(one.checkpoint.answers))
-      return {
-        kind: "launch_test",
-        ready: false,
-        missing: "Répondre aux 6 questions du point de passage.",
-      };
-    return { kind: "launch_test", ready: true, missing: null };
-  }
-
-  if (to === "recommended" && one.status === "kept") return { kind: "recommend" };
-
-  if (
-    (to === "kept" || to === "recommended") &&
-    ["need", "reported"].includes(one.status) &&
-    level !== "N0"
-  )
-    return {
-      kind: "refused",
-      why: "Un cas N1 ou N2 passe d'abord en test, avec un critère écrit avant.",
-    };
-
-  return { kind: "reason" };
-}
+/** A case kept or recommended is looked at again a month later (U1.4). */
+export const REVIEW_AFTER_DAYS = 30;

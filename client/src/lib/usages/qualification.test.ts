@@ -26,7 +26,7 @@ describe("valueClass", () => {
 
 describe("quadrant", () => {
   it("sends a high value with a high effort to the committee", () => {
-    expect(quadrant(60, "high", "ready")).toBe("Dossier N3 pour le comité");
+    expect(quadrant(60, "high", "ready")).toBe("Dossier projet dev pour le comité");
   });
 
   it("puts any need on hold when its data is not ready", () => {

@@ -10,7 +10,8 @@ export type SecurityAnswersDestination =
 
 export const SecurityAnswersDestination = {
   user: "user",
-  internal: "internal",
+  team: "team",
   system: "system",
   client: "client",
+  commitment: "commitment",
 } as const;

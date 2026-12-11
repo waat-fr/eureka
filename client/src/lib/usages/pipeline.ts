@@ -1,53 +1,52 @@
-import type { Qualification, UsageCase } from "@/lib/usages/model";
-import { EXIT, type MoveTarget } from "@/lib/usages/moves";
+import type { UsageCase, UsageStatus } from "@/lib/usages/model";
+import { BEFORE_TEST, EXIT, goesOn, type MoveTarget } from "@/lib/usages/moves";
 
 /**
  * Where a case stands in the pipeline of U1.1 to U1.4: brought up, qualified,
- * through the checkpoint, tested, in place.
+ * developed, tested, in place.
  *
- * The board is read phase by phase rather than status by status: a status is
- * the trace of a decision, while a phase says what is being done on the case
- * now. Qualifying and the checkpoint change no status, so they are read off
- * what the sheet holds.
+ * Each phase is a status the case is moved to, so a card dropped on a column
+ * lands there and stays. « Gardé » and « Recommandé » share « En place », and
+ * a case qualification keeps for adoption alone is in place too.
  */
-export type Phase = "reported" | "qualification" | "checkpoint" | "test" | "in_place";
+export type Phase = "reported" | "qualification" | "development" | "test" | "in_place";
 
 export const PHASES: readonly { id: Phase; label: string; dot: string }[] = [
   { id: "reported", label: "Remonté", dot: "bg-slate-400" },
   { id: "qualification", label: "Qualification", dot: "bg-[#6265EE]" },
-  { id: "checkpoint", label: "En développement", dot: "bg-[#2533EC]" },
+  { id: "development", label: "En développement", dot: "bg-[#2533EC]" },
   { id: "test", label: "Test", dot: "bg-amber-500" },
   { id: "in_place", label: "En place", dot: "bg-[#2BE9A3]" },
 ];
 
-const GOING_ON = new Set(["go", "tracked", "tracked_and_shared"]);
-
-/** Whether the super champion has put anything into the qualification yet. */
-function begun(q: Qualification): boolean {
-  const { qualityStake, reason, presumed, ...answers } = q;
-  return (
-    qualityStake ||
-    reason.trim() !== "" ||
-    Object.values(presumed).some((answer) => answer) ||
-    Object.values(answers).some((answer) => answer !== null)
-  );
-}
+/** The status a card dropped on a phase is moved to. */
+const ENTERED_BY: Record<Phase, UsageStatus | null> = {
+  reported: null,
+  qualification: "qualifying",
+  development: "in_development",
+  test: "testing",
+  in_place: "kept",
+};
 
 export function phaseOf(one: UsageCase): Phase | typeof EXIT {
+  if (
+    one.qualification.inPlaceDecision === "adoption_only" &&
+    BEFORE_TEST.includes(one.status)
+  )
+    return "in_place";
   switch (one.status) {
+    case "need":
+    case "reported":
+      return "reported";
+    case "qualifying":
+      return "qualification";
+    case "in_development":
+      return "development";
     case "testing":
       return "test";
     case "kept":
     case "recommended":
       return "in_place";
-    case "need":
-    case "reported": {
-      const q = one.qualification;
-      const decision = q.needDecision ?? q.inPlaceDecision;
-      if (decision === "adoption_only") return "in_place";
-      if (decision && GOING_ON.has(decision)) return "checkpoint";
-      return begun(q) ? "qualification" : "reported";
-    }
     default:
       return EXIT;
   }
@@ -63,34 +62,28 @@ export function cardMark(one: UsageCase): { label: string; dot: string } | null 
   return null;
 }
 
-export type Drop =
-  | { kind: "none" }
-  | { kind: "open"; tab: "qualification" }
-  | { kind: "move"; to: MoveTarget };
+/**
+ * The move a card dropped on a phase asks for, or null when there is none: it
+ * stays in its phase, or would go back to « Remonté ». `moveStep` says what
+ * the move needs before it is made.
+ */
+export function dropOn(one: UsageCase, phase: Phase | typeof EXIT): MoveTarget | null {
+  if (phaseOf(one) === phase) return null;
+  return phase === EXIT ? EXIT : ENTERED_BY[phase];
+}
 
 /**
- * What dropping a card on a phase asks for. A case reaches the checkpoint by
- * the decision its qualification ends on, so both drops open the
- * qualification; the test, its end and the way out are decisions of their
- * own, so the drop asks for them (`moveStep` says what each needs).
+ * Where a saved qualification sends a case that has not reached its test:
+ * into development when it says to go on, abandoned on a no, into
+ * qualification while it waits. Null when the case is already there.
  */
-export function dropOn(one: UsageCase, phase: Phase | typeof EXIT): Drop {
-  const from = phaseOf(one);
-  if (from === phase) return { kind: "none" };
-  switch (phase) {
-    case "reported":
-      return { kind: "none" };
-    case "qualification":
-      return { kind: "open", tab: "qualification" };
-    case "checkpoint":
-      return from === "reported" || from === "qualification"
-        ? { kind: "open", tab: "qualification" }
-        : { kind: "none" };
-    case "test":
-      return { kind: "move", to: "testing" };
-    case "in_place":
-      return { kind: "move", to: "kept" };
-    default:
-      return { kind: "move", to: EXIT };
-  }
+export function statusAfterQualification(one: UsageCase): UsageStatus | null {
+  if (!BEFORE_TEST.includes(one.status)) return null;
+  const q = one.qualification;
+  const next: UsageStatus = goesOn(q)
+    ? "in_development"
+    : q.needDecision === "no"
+      ? "abandoned"
+      : "qualifying";
+  return next === one.status ? null : next;
 }

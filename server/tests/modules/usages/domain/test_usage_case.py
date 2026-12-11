@@ -98,9 +98,11 @@ class TestNaming:
 
 
 class TestStatusChange:
-    def test_a_change_without_a_reason_is_refused(self) -> None:
-        with pytest.raises(ValidationError):
-            a_case().change_status(UsageStatus.TESTING, "  ", by_id=1, at=AT)
+    def test_a_change_may_go_without_a_reason(self) -> None:
+        case = a_case()
+        case.change_status(UsageStatus.TESTING, "  ", by_id=1, at=AT)
+        assert case.status is UsageStatus.TESTING
+        assert case.history[-1].reason == ""
 
     def test_a_change_writes_a_line_and_hands_back_the_old_status(self) -> None:
         case = a_case()

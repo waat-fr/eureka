@@ -9,7 +9,6 @@ export type SecurityAnswersVolume =
   (typeof SecurityAnswersVolume)[keyof typeof SecurityAnswersVolume] | null;
 
 export const SecurityAnswersVolume = {
-  one: "one",
-  tens: "tens",
-  hundreds: "hundreds",
+  few: "few",
+  many: "many",
 } as const;

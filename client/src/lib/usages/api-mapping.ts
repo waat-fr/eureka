@@ -82,7 +82,7 @@ export function fromApi(one: UsageCaseResponse): UsageCase {
     executionsByMonth: one.executions_by_month,
     lastExecutionOn: one.last_execution_on,
     entry: camel<EntrySheet>(one.entry),
-    qualification: { ...qualification, presumed: answered(qualification.presumed) },
+    qualification,
     checkpoint: { ...checkpoint, answers: answered(checkpoint.answers) },
     test: camel<TestRun>(one.test),
     targets: one.targets.map((target: UsageTargetResponse) =>

@@ -5,17 +5,13 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Level } from "./level";
-import type { PresumedAnswers } from "./presumedAnswers";
 import type { QualificationEffort } from "./qualificationEffort";
 import type { QualificationExists } from "./qualificationExists";
 import type { QualificationInPlaceDecision } from "./qualificationInPlaceDecision";
 import type { QualificationMaturity } from "./qualificationMaturity";
 import type { QualificationNeedDecision } from "./qualificationNeedDecision";
-import type { QualificationRisk } from "./qualificationRisk";
 
 export interface Qualification {
-  risk?: QualificationRisk;
-  presumed?: PresumedAnswers;
   exists?: QualificationExists;
   hours_at_stake?: number | null;
   effort?: QualificationEffort;

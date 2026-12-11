@@ -119,10 +119,10 @@ describe("what the server leaves blank", () => {
       ...served,
       checkpoint: {
         ...served.checkpoint,
-        answers: { destination: null, data: "orange" },
+        answers: { destination: null, data_allowed: "yes" },
       },
     } as unknown as UsageCaseResponse;
-    expect(fromApi(blank).checkpoint.answers).toEqual({ data: "orange" });
+    expect(fromApi(blank).checkpoint.answers).toEqual({ dataAllowed: "yes" });
   });
 
   it("counts zero, not the estimate, for a logged case silent this month", () => {

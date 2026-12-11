@@ -16,8 +16,6 @@ import type {
  */
 
 const qualification = (fields: Partial<Qualification>): Qualification => ({
-  risk: null,
-  presumed: {},
   exists: null,
   hoursAtStake: null,
   effort: null,
@@ -39,6 +37,7 @@ const checkpoint = (fields: Partial<Checkpoint> = {}): Checkpoint => ({
   points: [],
   measureSource: "",
   owner: "",
+  notes: "",
   ...fields,
 });
 
@@ -131,7 +130,6 @@ const RAW: DemoCase[] = [
       reusable: "oui",
     }),
     qualification: qualification({
-      risk: "yes",
       hoursAtStake: 15,
       reusable: "oui",
       inPlaceDecision: "tracked_and_shared",
@@ -140,12 +138,12 @@ const RAW: DemoCase[] = [
     }),
     checkpoint: checkpoint({
       answers: {
-        destination: "client",
+        dataAllowed: "yes",
+        person: "no",
+        destination: "commitment",
         review: "always",
-        correction: "easy",
-        volume: "one",
-        data: "orange",
-        commitment: "commitment",
+        volume: "few",
+        externalContent: "no",
       },
       measures: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10],
       points: ALL_POINTS,
@@ -228,7 +226,6 @@ const RAW: DemoCase[] = [
       reusable: "avec adaptation",
     }),
     qualification: qualification({
-      risk: "no",
       hoursAtStake: 6,
       reusable: "avec adaptation",
       inPlaceDecision: "tracked",
@@ -237,12 +234,12 @@ const RAW: DemoCase[] = [
     }),
     checkpoint: checkpoint({
       answers: {
-        destination: "internal",
+        dataAllowed: "yes",
+        person: "no",
+        destination: "team",
         review: "always",
-        correction: "easy",
-        volume: "one",
-        data: "green",
-        commitment: "none",
+        volume: "few",
+        externalContent: "no",
       },
       measures: [0, 1, 3, 5, 6, 7],
       points: ALL_POINTS,
@@ -303,7 +300,6 @@ const RAW: DemoCase[] = [
       reusable: "non",
     }),
     qualification: qualification({
-      risk: "no",
       hoursAtStake: 9,
       reusable: "non",
       inPlaceDecision: "tracked",
@@ -312,12 +308,12 @@ const RAW: DemoCase[] = [
     }),
     checkpoint: checkpoint({
       answers: {
-        destination: "internal",
+        dataAllowed: "yes",
+        person: "no",
+        destination: "team",
         review: "never",
-        correction: "easy",
-        volume: "one",
-        data: "green",
-        commitment: "none",
+        volume: "few",
+        externalContent: "no",
       },
       measures: [0, 1, 2, 3, 5, 6, 8, 9, 10],
       points: ALL_POINTS,
@@ -376,8 +372,6 @@ const RAW: DemoCase[] = [
       today: "Relevé manuel dans un tableau Excel.",
     }),
     qualification: qualification({
-      risk: "yes",
-      presumed: { destination: "internal", data: "orange", commitment: "commitment" },
       exists: "no",
       hoursAtStake: 12,
       effort: "medium",
@@ -388,12 +382,12 @@ const RAW: DemoCase[] = [
     }),
     checkpoint: checkpoint({
       answers: {
-        destination: "internal",
+        dataAllowed: "yes",
+        person: "no",
+        destination: "commitment",
         review: "always",
-        correction: "easy",
-        volume: "tens",
-        data: "orange",
-        commitment: "commitment",
+        volume: "many",
+        externalContent: "no",
       },
       measures: [0, 1, 3],
       points: ALL_POINTS,
@@ -448,8 +442,6 @@ const RAW: DemoCase[] = [
       today: "Plans faits à la main puis déposés un par un.",
     }),
     qualification: qualification({
-      risk: "yes",
-      presumed: { destination: "system", data: "orange", commitment: "none" },
       exists: "no",
       hoursAtStake: 14,
       effort: "medium",
@@ -461,12 +453,12 @@ const RAW: DemoCase[] = [
     }),
     checkpoint: checkpoint({
       answers: {
+        dataAllowed: "yes",
+        person: "no",
         destination: "system",
         review: "always",
-        correction: "effort",
-        volume: "tens",
-        data: "orange",
-        commitment: "none",
+        volume: "many",
+        externalContent: "no",
       },
       measures: [0, 1, 2, 3, 4, 5],
       points: ALL_POINTS,
@@ -525,7 +517,7 @@ const RAW: DemoCase[] = [
       durationWith: 1,
       reusable: "avec adaptation",
     }),
-    qualification: qualification({ risk: "yes" }),
+    qualification: qualification({}),
     checkpoint: checkpoint(),
     test: test(),
     targets: [],
@@ -559,8 +551,6 @@ const RAW: DemoCase[] = [
       today: "Correction fiche par fiche.",
     }),
     qualification: qualification({
-      risk: "yes",
-      presumed: { destination: "system", data: "red", commitment: "none" },
       exists: "no",
       hoursAtStake: 22,
       effort: "medium",
@@ -569,7 +559,9 @@ const RAW: DemoCase[] = [
       needDecision: "waiting",
       reason: "Données contact pas fiables ; pas d'environnement de test HubSpot.",
     }),
-    checkpoint: checkpoint(),
+    checkpoint: checkpoint({
+      answers: { dataAllowed: "no", person: "no", destination: "system" },
+    }),
     test: test(),
     targets: [],
     nextReview: "2027-08-22",
@@ -603,8 +595,6 @@ const RAW: DemoCase[] = [
       today: "Tri manuel de la file Zendesk.",
     }),
     qualification: qualification({
-      risk: "yes",
-      presumed: { destination: "client", data: "orange", commitment: "none" },
       exists: "no",
       hoursAtStake: 60,
       effort: "high",
@@ -614,7 +604,9 @@ const RAW: DemoCase[] = [
       needDecision: "go",
       reason: "Valeur forte, effort fort : dossier N3 pour le comité de juin.",
     }),
-    checkpoint: checkpoint(),
+    checkpoint: checkpoint({
+      answers: { dataAllowed: "yes", person: "no", destination: "client" },
+    }),
     test: test(),
     targets: [],
     nextReview: "2027-06-14",
@@ -646,8 +638,6 @@ const RAW: DemoCase[] = [
       today: "Double saisie.",
     }),
     qualification: qualification({
-      risk: "yes",
-      presumed: { destination: "system", data: "orange", commitment: "none" },
       exists: "no",
       hoursAtStake: 45,
       effort: "high",
@@ -656,7 +646,10 @@ const RAW: DemoCase[] = [
       needDecision: "go",
       reason: "Dossier N3 accepté par le comité du 04/03.",
     }),
-    checkpoint: checkpoint({ owner: "Engineering, référent Opérations" }),
+    checkpoint: checkpoint({
+      answers: { dataAllowed: "yes", person: "no", destination: "system" },
+      owner: "Engineering, référent Opérations",
+    }),
     test: test(),
     targets: [],
     nextReview: "2027-06-04",
@@ -688,8 +681,6 @@ const RAW: DemoCase[] = [
       today: "Relances à la main.",
     }),
     qualification: qualification({
-      risk: "yes",
-      presumed: { destination: "client", data: "red", commitment: "commitment" },
       exists: "no",
       hoursAtStake: 8,
       effort: "medium",
@@ -701,12 +692,12 @@ const RAW: DemoCase[] = [
     }),
     checkpoint: checkpoint({
       answers: {
-        destination: "client",
+        dataAllowed: "no",
+        person: "no",
+        destination: "commitment",
         review: "never",
-        correction: "impossible",
-        volume: "tens",
-        data: "red",
-        commitment: "commitment",
+        volume: "many",
+        externalContent: "no",
       },
       measureSource: "Journal d'exécution",
     }),
@@ -771,7 +762,6 @@ const RAW: DemoCase[] = [
       reusable: "oui",
     }),
     qualification: qualification({
-      risk: "yes",
       hoursAtStake: 3,
       reusable: "oui",
       inPlaceDecision: "tracked_and_shared",
@@ -816,7 +806,6 @@ const RAW: DemoCase[] = [
       today: "Lecture à l'œil, souvent un appel.",
     }),
     qualification: qualification({
-      risk: "no",
       exists: "yes",
       hoursAtStake: 3,
       effort: "low",

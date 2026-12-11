@@ -7,6 +7,7 @@ import type { UsageFilters as Filters } from "@/lib/use-usages";
 import {
   CATEGORIES,
   LEVELS,
+  LEVEL_NAMES,
   POLES,
   type Level,
   type Pole,
@@ -54,8 +55,8 @@ export function UsageFilters({
           onChange={(values) => onChange({ poles: values as Pole[] })}
         />
         <FilterSelect
-          label="Niveau"
-          options={LEVELS.map((level) => ({ value: level, label: level }))}
+          label="Type de réponse"
+          options={LEVELS.map((level) => ({ value: level, label: LEVEL_NAMES[level] }))}
           values={filters.levels}
           onChange={(values) => onChange({ levels: values as Level[] })}
         />

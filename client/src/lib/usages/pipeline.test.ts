@@ -3,12 +3,15 @@ import { describe, expect, it } from "vitest";
 import { DEMO_CASES } from "@/lib/usages/demo-cases";
 import type { Qualification, UsageCase } from "@/lib/usages/model";
 import { EXIT } from "@/lib/usages/moves";
-import { cardMark, dropOn, phaseOf } from "@/lib/usages/pipeline";
+import {
+  cardMark,
+  dropOn,
+  phaseOf,
+  statusAfterQualification,
+} from "@/lib/usages/pipeline";
 
 const base = DEMO_CASES[0];
 const blank: Qualification = {
-  risk: null,
-  presumed: {},
   exists: null,
   hoursAtStake: null,
   effort: null,
@@ -32,53 +35,31 @@ const filed = (
 });
 
 describe("phaseOf", () => {
-  it("leaves a sheet nobody has qualified yet in « Remonté »", () => {
+  it("reads each phase off the status the case was moved to", () => {
     expect(phaseOf(filed({}))).toBe("reported");
     expect(phaseOf(filed({ status: "reported", kind: "in_place" }))).toBe("reported");
-  });
-
-  it("puts a case in qualification as soon as its qualification is begun", () => {
-    expect(phaseOf(filed({}, { effort: "low" }))).toBe("qualification");
-    expect(phaseOf(filed({}, { reason: "À revoir avec le pôle" }))).toBe(
-      "qualification",
-    );
-  });
-
-  /** The waiting list is part of qualification: the case is re-rated, not done. */
-  it("keeps a need on hold in qualification", () => {
-    expect(phaseOf(filed({}, { needDecision: "waiting" }))).toBe("qualification");
-  });
-
-  it("sends a case to the checkpoint once qualification says to go on", () => {
-    expect(phaseOf(filed({}, { needDecision: "go" }))).toBe("checkpoint");
-    expect(
-      phaseOf(
-        filed({ status: "reported", kind: "in_place" }, { inPlaceDecision: "tracked" }),
-      ),
-    ).toBe("checkpoint");
+    expect(phaseOf(filed({ status: "qualifying" }))).toBe("qualification");
+    expect(phaseOf(filed({ status: "in_development" }))).toBe("development");
+    expect(phaseOf(filed({ status: "testing" }))).toBe("test");
+    expect(phaseOf(filed({ status: "kept" }))).toBe("in_place");
+    expect(phaseOf(filed({ status: "recommended" }))).toBe("in_place");
   });
 
   it("counts a case kept for adoption alone as in place", () => {
     expect(
       phaseOf(
         filed(
-          { status: "reported", kind: "in_place" },
+          { status: "qualifying", kind: "in_place" },
           { inPlaceDecision: "adoption_only" },
         ),
       ),
     ).toBe("in_place");
   });
 
-  it("reads the test, then what is kept or recommended, off the status", () => {
-    expect(phaseOf(filed({ status: "testing" }, { needDecision: "go" }))).toBe("test");
-    expect(phaseOf(filed({ status: "kept" }))).toBe("in_place");
-    expect(phaseOf(filed({ status: "recommended" }))).toBe("in_place");
-  });
-
   /** « Passé en projet » is no column any more: such a case has left the board. */
   it("lets every way out leave the board, a case handed to Engineering included", () => {
     for (const status of ["abandoned", "merged", "withdrawn", "project"] as const)
-      expect(phaseOf(filed({ status }))).toBe("exit");
+      expect(phaseOf(filed({ status }))).toBe(EXIT);
   });
 });
 
@@ -89,7 +70,9 @@ describe("cardMark", () => {
   });
 
   it("marks a need on hold", () => {
-    expect(cardMark(filed({}, { needDecision: "waiting" }))?.label).toBe("En attente");
+    expect(
+      cardMark(filed({ status: "qualifying" }, { needDecision: "waiting" }))?.label,
+    ).toBe("En attente");
   });
 
   it("adds nothing the column already says", () => {
@@ -99,37 +82,53 @@ describe("cardMark", () => {
 });
 
 describe("dropOn", () => {
-  it("opens the qualification, where a case is qualified and sent on", () => {
-    expect(dropOn(filed({}), "qualification")).toEqual({
-      kind: "open",
-      tab: "qualification",
-    });
-    expect(dropOn(filed({}, { effort: "low" }), "checkpoint")).toEqual({
-      kind: "open",
-      tab: "qualification",
-    });
-  });
-
-  it("never sends a tested case back to the checkpoint", () => {
-    expect(dropOn(filed({ status: "testing" }), "checkpoint")).toEqual({
-      kind: "none",
-    });
-  });
-
-  it("asks for the move the test, its end or a way out stands for", () => {
-    const ready = filed({}, { needDecision: "go" });
-    expect(dropOn(ready, "test")).toEqual({ kind: "move", to: "testing" });
-    expect(dropOn(filed({ status: "testing" }), "in_place")).toEqual({
-      kind: "move",
-      to: "kept",
-    });
-    expect(dropOn(ready, "exit")).toEqual({ kind: "move", to: EXIT });
+  it("asks for the status each phase stands for", () => {
+    const one = filed({});
+    expect(dropOn(one, "qualification")).toBe("qualifying");
+    expect(dropOn(one, "development")).toBe("in_development");
+    expect(dropOn(one, "test")).toBe("testing");
+    expect(dropOn(filed({ status: "testing" }), "in_place")).toBe("kept");
+    expect(dropOn(one, EXIT)).toBe(EXIT);
   });
 
   it("does nothing when the card stays in its phase, or goes back to « Remonté »", () => {
-    expect(dropOn(filed({ status: "testing" }), "test")).toEqual({ kind: "none" });
-    expect(dropOn(filed({}, { needDecision: "go" }), "reported")).toEqual({
-      kind: "none",
-    });
+    expect(dropOn(filed({ status: "testing" }), "test")).toBeNull();
+    expect(dropOn(filed({ status: "qualifying" }), "reported")).toBeNull();
+  });
+});
+
+describe("statusAfterQualification", () => {
+  it("sends a case qualification says to go on with into development", () => {
+    const need = filed({ status: "qualifying" }, { needDecision: "go" });
+    expect(statusAfterQualification(need)).toBe("in_development");
+    const inPlace = filed(
+      { status: "reported", kind: "in_place" },
+      { inPlaceDecision: "tracked_and_shared" },
+    );
+    expect(statusAfterQualification(inPlace)).toBe("in_development");
+  });
+
+  it("keeps a case on hold, or kept for adoption alone, in qualification", () => {
+    expect(statusAfterQualification(filed({}, { needDecision: "waiting" }))).toBe(
+      "qualifying",
+    );
+    expect(
+      statusAfterQualification(
+        filed({ status: "qualifying" }, { needDecision: "waiting" }),
+      ),
+    ).toBeNull();
+  });
+
+  it("abandons a need qualification says no to", () => {
+    expect(statusAfterQualification(filed({}, { needDecision: "no" }))).toBe(
+      "abandoned",
+    );
+  });
+
+  /** A case already further on is not sent back by a new reading of its qualification. */
+  it("leaves a case already past qualification where it is", () => {
+    expect(
+      statusAfterQualification(filed({ status: "testing" }, { needDecision: "go" })),
+    ).toBeNull();
   });
 });

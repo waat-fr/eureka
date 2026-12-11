@@ -17,21 +17,23 @@ export const VALUE_CLASSES: Record<ValueClass, string> = {
   below: "Sous le seuil",
 };
 
-export const EFFORTS: Record<Effort, string> = {
-  low: "Faible",
-  medium: "Moyen",
-  high: "Fort",
-};
-
 /** The value × effort grid of U1.2, read as words rather than a score. */
 export const QUADRANTS: Record<ValueClass, Record<Effort, string>> = {
-  high: { low: "Priorité", medium: "À planifier", high: "Dossier N3 pour le comité" },
+  high: {
+    low: "Priorité",
+    medium: "À planifier",
+    high: "Dossier projet dev pour le comité",
+  },
   moderate: {
-    low: "À faire (souvent N0 ou N1)",
+    low: "À faire (souvent un usage perso ou partagé)",
     medium: "Si la capacité le permet",
     high: "Non, sauf enjeu qualité ou client",
   },
-  below: { low: "N0 si c'est immédiat, sinon non", medium: "Non", high: "Non" },
+  below: {
+    low: "Usage perso si c'est immédiat, sinon non",
+    medium: "Non",
+    high: "Non",
+  },
 };
 
 /** Where a need lands: a data or process not ready puts it on hold whatever the grid says. */

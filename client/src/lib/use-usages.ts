@@ -27,19 +27,17 @@ import {
 import { caseCategory } from "@/lib/usages/category";
 import { addDays, parisToday } from "@/lib/usages/dates";
 import {
-  LEVEL_TEST,
   type EntrySheet,
   type Level,
   type Pole,
   type SecurityCategory,
   type Target,
-  type TestDecision,
   type UsageCase,
   type UsageKind,
   type UsageStatus,
 } from "@/lib/usages/model";
-import { EXIT, type MoveTarget } from "@/lib/usages/moves";
-import { dropOn, type Phase } from "@/lib/usages/pipeline";
+import { EXIT, REVIEW_AFTER_DAYS, type MoveTarget } from "@/lib/usages/moves";
+import { dropOn, statusAfterQualification, type Phase } from "@/lib/usages/pipeline";
 
 /**
  * The use cases, read from the API, and what the screens are doing with them.
@@ -55,7 +53,6 @@ export type UsageTab =
   | "entry"
   | "qualification"
   | "checkpoint"
-  | "test"
   | "targets"
   | "time"
   | "connection"
@@ -82,6 +79,11 @@ interface UsagesState {
   filters: UsageFilters;
   exitsOpen: boolean;
   drafts: Record<string, UsageCase>;
+  /**
+   * The status a case is being moved to, shown at once: the card lands in its
+   * new column as it is dropped, not when the server has answered.
+   */
+  moving: Record<string, UsageStatus>;
   error: string | null;
 }
 
@@ -101,6 +103,7 @@ let state: UsagesState = {
   filters: NO_FILTER,
   exitsOpen: false,
   drafts: {},
+  moving: {},
   error: null,
 };
 
@@ -153,6 +156,8 @@ async function save(id: string) {
     const change: Parameters<typeof updateUsageCase>[1] = {};
     if (moved("name")) change.name = draft.name;
     if (moved("owner")) change.owner = draft.owner;
+    if (moved("pole")) change.pole = draft.pole;
+    if (moved("entry")) change.entry = entryToApi(draft.entry);
     if (moved("level")) change.level = draft.level;
     if (moved("qualification"))
       change.qualification = qualificationToApi(draft.qualification);
@@ -192,12 +197,20 @@ function change(id: string, edit: (one: UsageCase) => void) {
   );
 }
 
+/** A case kept or recommended is due for a look a month on. */
+function scheduleReview(id: string) {
+  change(id, (one) => {
+    one.nextReview = addDays(parisToday(), REVIEW_AFTER_DAYS);
+  });
+}
+
 async function moveTo(
   id: string,
   status: UsageStatus,
   reason: string,
   mergedInto?: string,
 ) {
+  set({ moving: { ...state.moving, [id]: status } });
   try {
     await flush(id);
     await changeUsageCaseStatus(id, {
@@ -209,6 +222,10 @@ async function moveTo(
     set({ error: null });
   } catch (error) {
     failed(error);
+  } finally {
+    const rest = { ...state.moving };
+    delete rest[id];
+    set({ moving: rest });
   }
 }
 
@@ -260,55 +277,31 @@ export const usageActions = {
     set({ error: null });
   },
 
-  /** A card dropped on a column: open the case on the step that decides it. */
-  requestMove(id: string, to: MoveTarget) {
+  /**
+   * A move asked for: made at once, with no reason asked. Only the exits wait,
+   * on the case opened, for which of the three ways out it takes.
+   */
+  async requestMove(id: string, to: MoveTarget) {
     const one = current(id);
     if (!one || one.status === to) return;
-    const tab: UsageTab =
-      one.status === "testing" && ["kept", "recommended", "abandoned"].includes(to)
-        ? "test"
-        : to === "testing"
-          ? "checkpoint"
-          : "history";
-    set({ openId: id, tab, move: { to }, creating: false });
+    if (to === EXIT) return set({ openId: id, move: { to }, creating: false });
+    if (to === "kept" || to === "recommended") scheduleReview(id);
+    await moveTo(id, to, "");
   },
 
-  /** A card dropped on a phase: open the step that phase is reached by. */
+  /** A card dropped on a phase: ask for the move that phase stands for. */
   dropOnPhase(id: string, phase: Phase | typeof EXIT) {
     const one = current(id);
-    if (!one) return;
-    const drop = dropOn(one, phase);
-    if (drop.kind === "open") usageActions.open(id, drop.tab);
-    if (drop.kind === "move") usageActions.requestMove(id, drop.to);
+    const to = one && dropOn(one, phase);
+    if (to) void usageActions.requestMove(id, to);
   },
 
   cancelMove() {
     set({ move: null });
   },
 
-  async launchTest(id: string) {
-    const today = parisToday();
-    change(id, (one) => {
-      const level = (one.level ?? one.qualification.level) as Level;
-      const days = LEVEL_TEST[level].days;
-      one.level = level;
-      one.test.start = today;
-      one.test.end = addDays(today, days ? days[1] : 42);
-    });
-    const one = current(id);
-    set({ move: null, tab: "test" });
-    await moveTo(
-      id,
-      "testing",
-      `Point de passage validé, catégorie ${one ? caseCategory(one) : ""}`,
-    );
-  },
-
   async confirmMove(id: string, to: UsageStatus, reason: string, mergeInto?: string) {
-    if (to === "kept" || to === "recommended")
-      change(id, (one) => {
-        one.nextReview = addDays(parisToday(), 30);
-      });
+    if (to === "kept" || to === "recommended") scheduleReview(id);
     set({ move: null });
     await moveTo(id, to, reason, to === "merged" ? mergeInto : undefined);
   },
@@ -321,32 +314,16 @@ export const usageActions = {
     change(id, (one) => {
       if (one.qualification.level) one.level = one.qualification.level;
     });
-    const q = current(id)?.qualification;
-    if (q?.needDecision === "no") return moveTo(id, "abandoned", q.reason);
-    await flush(id);
-    if (q?.needDecision === "merged") set({ move: { to: EXIT }, tab: "history" });
-  },
-
-  async decideTest(id: string, decision: TestDecision) {
-    const reason = current(id)?.test.reason ?? "";
-    if (decision === "adjust") {
-      change(id, (one) => {
-        one.test.adjusted = true;
-        one.test.end = addDays(parisToday(), 28);
-        one.test.reason = "";
-      });
-      set({ move: null });
-      return flush(id);
+    const one = current(id);
+    if (!one) return;
+    const q = one.qualification;
+    if (q.needDecision === "merged") {
+      await flush(id);
+      return set({ move: { to: EXIT }, tab: "history" });
     }
-    const status = (
-      { keep: "kept", recommend: "recommended", abandon: "abandoned" } as const
-    )[decision];
-    change(id, (one) => {
-      one.test.decision = decision;
-      if (status !== "abandoned") one.nextReview = addDays(parisToday(), 30);
-    });
-    set({ move: null });
-    await moveTo(id, status, reason);
+    const next = statusAfterQualification(one);
+    if (next) await moveTo(id, next, q.reason);
+    else await flush(id);
   },
 
   addTarget(id: string, target: Target) {
@@ -406,7 +383,11 @@ export function useUsages() {
     client = queryClient;
   }, [fromServer, queryClient]);
 
-  const cases = fromServer.map((one) => ui.drafts[one.id] ?? one);
+  const cases = fromServer.map((one) => {
+    const shown = ui.drafts[one.id] ?? one;
+    const status: UsageStatus | undefined = ui.moving[one.id];
+    return status ? { ...shown, status } : shown;
+  });
   const isManager = holds(user?.role, "MANAGER");
   const isSuper = isManager && ui.preview === null;
   const { filters } = ui;
